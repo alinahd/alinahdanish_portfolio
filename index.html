@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alinah Danish</title>
+  <meta name="description" content="Selected work by Alinah Danish: Echo, Face Value, Still Warm, Editorial Illustrations and Together Together." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300..700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="base.css" />
+  <style>
+    /* ---------- SHOWCASE ----------
+       Big covers in full-width rows. Each row's covers share one height and keep their own shape, so nothing is cropped.
+       Under each cover: the title and discipline, and a one-line description that appears when you hover (always shown on phones). */
+    .show { padding: clamp(24px, 2.6vw, 44px) var(--edge) clamp(40px, 3.5vw, 64px); display: flex; flex-direction: column; gap: clamp(48px, 5vw, 80px); }
+    .row { display: flex; gap: var(--g); align-items: flex-start; }
+    .item { flex: var(--ar) 1 0; min-width: 0; display: block; }
+    .m { aspect-ratio: var(--ar); overflow: hidden; border-radius: 4px; background: #0b0b0b; }
+    .m img, .m video { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1); }
+    .item:hover .m img, .item:hover .m video, .item:focus-visible .m img, .item:focus-visible .m video { transform: scale(1.015); }
+    .item:focus-visible { outline: none; }
+    .item:focus-visible .m { outline: 2px solid var(--ink); outline-offset: 4px; }
+    .cap { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: baseline; font-size: 14px; }
+    .cap b { font-weight: 400; font-size: 17px; color: var(--bright); letter-spacing: -0.01em; }
+    .cap span { color: var(--muted); }
+    /* The one-line description: its space is kept, so nothing below jumps when it appears. */
+    .line { margin-top: 6px; max-width: 46em; font-size: 15px; line-height: 1.45; color: var(--ink); opacity: 0; transform: translateY(-4px); transition: opacity 0.25s ease, transform 0.25s ease; }
+    .item:hover .line, .item:focus-visible .line { opacity: 1; transform: none; }
+    @media (hover: none) { .line { opacity: 1; transform: none; } }
+
+
+    /* Face Value's intro screen is wider than its tall slot: keep the dot face and its line of text in the middle. */
+    .fv-tall img { object-position: 50% 50%; }
+    /* Editorial: on hover the whole cover grows a little (frame and all) instead of zooming inside its frame,
+       so the pink neon outline at its edges is never cut off */
+    .item.no-zoom .m { transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1); }
+    .item.no-zoom:hover .m video, .item.no-zoom:focus-visible .m video { transform: none; }
+    .item.no-zoom:hover .m, .item.no-zoom:focus-visible .m { transform: scale(1.015); }
+    /* Face Value: the thesis line under the caption links to the living archive */
+    .thesis-line { display: inline-block; margin-top: 6px; font-size: 14px; color: var(--ink); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; text-decoration-color: rgba(242, 242, 242, 0.4); transition: text-decoration-color 0.2s; }
+    .thesis-line:hover, .thesis-line:focus-visible { text-decoration-color: var(--ink); }
+    .thesis { position: relative; }
+    .cover-link { display: block; }
+    .thesis-badge { position: absolute; top: 14px; left: 14px; z-index: 2; display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px 8px 12px; border-radius: 99px; background: rgba(0, 0, 0, 0.74); color: #fff; font-size: 13px; line-height: 1.2; letter-spacing: -0.005em; white-space: nowrap; transition: background 0.2s; }
+    .thesis-badge:hover, .thesis-badge:focus-visible { background: #000; }
+    .thesis-badge .sep { opacity: 0.5; }
+    .thesis-badge .live { width: 7px; height: 7px; border-radius: 50%; background: #fff; animation: live 2.4s ease-in-out infinite; }
+    @keyframes live { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+    @media (prefers-reduced-motion: reduce) { .thesis-badge .live { animation: none; } }
+
+    @media (max-width: 760px) {
+      .row { flex-direction: column; gap: 48px; }
+      .item { flex: none; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <!--
+    HOME PAGE, SHOWCASE (v3)
+    - Your name is centered in the header, like Shira Inbar's.
+    - Covers: Echo, Face Value, Editorial and Together play short silent loops (only while on screen); Still Warm is a picture.
+      The loops are in assets/video, their still frames (shown before they start, and for reduced motion) in assets/img.
+    - Echo's cover is the marketing video up to the five stories (18.8 s, silent). Replace assets/video/echo-cover.mp4 with the same cut of your After Effects version when it's ready.
+    - Every cover links to its page inside this folder (echo/, face-value/, still-warm/, editorial/, together/). About is about.html.
+  -->
+  <a class="skip" href="#work">Skip to work</a>
+  <!-- v17: Shira Inbar's header. Work on the left (her "Everything"), the name large in the middle,
+       About on the right (her "Information"). Links small and slightly dimmed, the name bigger. -->
+  <header class="top">
+    <nav class="top-l" aria-label="Work">
+      <a href="#work" aria-current="page">Work</a>
+    </nav>
+    <a class="name" href="index.html">Alinah Danish</a>
+    <nav class="top-r" aria-label="About">
+      <a href="about.html">About</a>
+    </nav>
+  </header>
+
+  <main class="show" id="work" aria-label="Selected work">
+    <!-- Row 1: Echo (wide) and Face Value (tall), the same sizes as the older showcase -->
+    <div class="row">
+      <a class="item" style="--ar: 1.7778" href="echo/index.html">
+        <div class="m"><video data-auto src="assets/video/echo-cover.mp4" poster="assets/img/echo-poster.jpg" width="1280" height="720" autoplay muted loop playsinline preload="metadata" aria-label="Echo: speech practice that feels like story time. The four friends, an Echo moment where Ruby asks the child to say rocket, and the five stories."></video></div>
+        <p class="cap"><b>Echo</b><span>Product design, 2025–now</span></p>
+        <p class="line">An interactive story app for speech sound practice, for ages 3 to 8.</p>
+      </a>
+      <div class="item fv-tall thesis" style="--ar: 0.8">
+        <a class="cover-link" href="face-value/index.html">
+          <div class="m"><img src="assets/img/face-value-cover.jpg" width="864" height="1080" alt="A newspaper headline, “Muslims’ hospital bug snub,” fading over two family members beside a dining table laid with home-cooked dishes." /></div>
+          <p class="cap"><b>Face Value</b><span>An interactive web experience, 2026</span></p>
+        </a>
+        <p class="line">Questioning how Muslims are shown on screen, and who gets to be seen up close.</p>
+      </div>
+    </div>
+
+    <!-- Row 2: Still Warm and Editorial, both wide -->
+    <div class="row">
+      <a class="item" style="--ar: 1.7829" href="still-warm/index.html">
+        <div class="m"><img src="assets/img/still-warm.jpg" width="1503" height="843" alt="The dining room in Still Warm seen through the Meta Quest 2: the long table set for Eid, teal chairs, and the wall text at the far end." loading="lazy" /></div>
+        <p class="cap"><b>Still Warm</b><span>VR for Meta Quest 2, 2026</span></p>
+        <p class="line">A VR time capsule of the traditions that live around one dining table.</p>
+      </a>
+      <a class="item no-zoom" style="--ar: 1.7778" href="editorial/index.html">
+        <div class="m"><video data-auto src="assets/video/editorial-cover.mp4" poster="assets/img/editorial-poster.jpg" width="1280" height="720" autoplay muted loop playsinline preload="metadata" aria-label="The Dating-App Casino: a roulette wheel spins and picks a dating profile."></video></div>
+        <p class="cap"><b>Editorial Illustrations</b><span>Creative coding, 2026</span></p>
+        <p class="line">Two coded illustrations about how everything became a bet.</p>
+      </a>
+    </div>
+
+    <!-- Row 3: Together, Together -->
+    <div class="row">
+      <a class="item" style="--ar: 2.3547" href="together/index.html">
+        <div class="m"><video data-auto src="assets/video/together-cover.mp4" poster="assets/img/together-triptych.jpg" width="1920" height="816" autoplay muted loop playsinline preload="metadata" aria-label="Together, Together: the three motion posters playing side by side."></video></div>
+        <p class="cap"><b>Together, Together</b><span>Motion graphics, 2026</span></p>
+        <p class="line">Typographic motion posters for Harry Styles’s 2026 Together, Together tour (unofficial).</p>
+      </a>
+    </div>
+  </main>
+
+  <script>
+    /* Remembers where you were on the home page. When you open a project and come back
+       (with your name or the browser's back button), the page opens at the same spot. */
+    (function () {
+      var KEY = 'homeScroll';
+      function save() { try { sessionStorage.setItem(KEY, String(window.scrollY)); } catch (e) {} }
+      document.addEventListener('click', function (e) { if (e.target.closest('a')) save(); });
+      window.addEventListener('pagehide', save);
+      var y = null;
+      try { y = sessionStorage.getItem(KEY); } catch (e) {}
+      var ref = '';
+      try { ref = document.referrer ? new URL(document.referrer) : ''; } catch (e) {}
+      var cameBack = ref && ref.origin === location.origin && ref.pathname !== location.pathname;
+      if (y !== null && cameBack) {
+        if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+        var go = function () { window.scrollTo(0, parseFloat(y) || 0); };
+        go(); requestAnimationFrame(go); window.addEventListener('load', go);
+      }
+    })();
+  </script>
+  <script src="home.js"></script>
+  <script src="site/back-to-top.js"></script>
+</body>
+</html>

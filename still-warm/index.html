@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Still Warm — Alinah Danish</title>
+  <meta name="description" content="Still Warm, a VR time capsule of my grandmother’s dining room on Eid, built in Blender and Unreal Engine for the Meta Quest 2. By Alinah Danish." />
+  <meta property="og:title" content="Still Warm — Alinah Danish" />
+  <meta property="og:description" content="A VR time capsule of my grandmother’s dining room on Eid." />
+  <meta property="og:image" content="assets/img/kachori-counter.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300..700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="still-warm.css" />
+</head>
+<body>
+
+  <!--
+    HOW TO FILL IN THIS PAGE
+    - Most of the writing is yours from your process journal; lines Claude wrote are marked in the comments above them.
+      Each process phase shows a sentence or two; the rest of that phase's journal text is under "Read more".
+    - Every gray box is a numbered spot. Search this file for "SPOT 1", "SPOT 2" and so on.
+    - Put pictures in assets/img and videos in assets/video.
+    - To swap a gray box for a picture, replace its <div class="slot">…</div> line with:
+        <img src="assets/img/NAME.jpg" width="1920" height="1080" alt="[What the picture shows]" loading="lazy" />
+      width and height are the picture's real size in pixels.
+    - For a short clip that plays by itself while it's on screen, use this instead:
+        <video data-loop src="assets/video/NAME.mp4" width="1920" height="1080" muted loop playsinline controls preload="none" aria-label="[What the clip shows]"></video>
+    - Each box's --rw and --rh are its shape (width and height). Set them to match your picture.
+    - Text in [square brackets] still needs you.
+    - The section rail on the right is the <nav class="toc"> list just below. If you rename or remove
+      a section, change its line there too. Each link's href matches a section's id.
+  -->
+
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- SECTION RAIL: lines on the right that jump to each part and each process phase.
+       On narrower screens it becomes the "Sections" button at the bottom right. -->
+  <nav class="toc" id="toc" aria-label="Sections of this project">
+    <ol>
+      <li><a href="#intro"><span class="tick"></span><span class="label">Still Warm</span></a></li>
+      <li><a href="#idea"><span class="tick"></span><span class="label">The Idea</span></a></li>
+      <li><a href="#room"><span class="tick"></span><span class="label">The Room</span></a></li>
+      <li><a href="#process"><span class="tick"></span><span class="label">Process</span></a></li>
+      <li class="sub"><a href="#phase-1"><span class="tick"></span><span class="label">Research</span></a></li>
+      <li class="sub"><a href="#phase-2"><span class="tick"></span><span class="label">Experience Design</span></a></li>
+      <li class="sub"><a href="#phase-modelling"><span class="tick"></span><span class="label">Modeling</span></a></li>
+      <li class="sub"><a href="#phase-3"><span class="tick"></span><span class="label">Development</span></a></li>
+      <li class="sub"><a href="#phase-4"><span class="tick"></span><span class="label">User Testing</span></a></li>
+      <li><a href="#final"><span class="tick"></span><span class="label">The Final Space</span></a></li>
+      <li><a href="#walkthrough"><span class="tick"></span><span class="label">Walkthrough</span></a></li>
+      <li><a href="#reflection"><span class="tick"></span><span class="label">Reflection</span></a></li>
+    </ol>
+  </nav>
+  <button class="toc-toggle" id="tocToggle" aria-expanded="false" aria-controls="toc">Sections</button>
+
+  <!-- HEADER: your name (back to the home page) on the left, About on the right. -->
+  <div class="menu-overlay" id="menuOverlay"></div>
+  <header class="header-section">
+    <div class="brand"><a href="../index.html">Alinah Danish</a></div>
+    <nav class="nav-group" aria-label="Main">
+      <a href="../about.html">About</a>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <!-- TOP SECTION: the same layout as the Echo page. Name and credit line, four facts, the description and jump links.
+         v14: the walkthrough moved to the end of the page; the three views of the room underneath are now the first picture. -->
+    <section class="page-pad opening" id="intro">
+      <div class="op-row">
+        <div class="op-name">
+          <h1>Still Warm</h1>
+          <p class="op-credit">Made during my study abroad at UAL, London.</p>
+        </div>
+        <dl class="op-info">
+          <div><dt>Discipline</dt><dd>Virtual reality, interaction design</dd></div>
+          <div><dt>Role</dt><dd>Solo: research, 3D modeling, development, user testing</dd></div>
+          <div><dt>Timeline</dt><dd>2026</dd></div>
+          <div><dt>Built with</dt><dd>Blender, Unreal Engine, Meta Quest 2</dd></div>
+        </dl>
+        <div class="op-desc">
+          <p>An archive of one intimate moment: my grandmother’s dining room, set the way it looks on Eid. It is built for visitors fifty years from now, especially Pakistani diaspora who never experienced Eid like this, or only remember it from early childhood at&nbsp;home.</p>
+          <p class="op-jumps"><a href="#walkthrough">Watch the walkthrough <span aria-hidden="true">&darr;</span></a></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- THE FIRST PICTURE (v14): the same room three times, real, in Blender and in the headset. -->
+    <div class="page-pad media-three room-trio">
+      <figure style="--rw: 4; --rh: 3">
+        <img src="assets/img/real-room.jpg" width="960" height="720" alt="The real dining room: a long wooden table with a glass centre and teal velvet chairs." loading="lazy" />
+        <figcaption>Real-life view of the dining room</figcaption>
+      </figure>
+      <figure style="--rw: 4; --rh: 3">
+        <img src="assets/img/blender-room.jpg" width="1600" height="1199" alt="The dining room modelled in Blender, with the same teal chairs and striped floor." loading="lazy" />
+        <figcaption>Blender model of the dining room</figcaption>
+      </figure>
+      <figure style="--rw: 4; --rh: 3">
+        <img src="assets/img/quest-room.jpg" width="1600" height="1200" alt="The dining room seen through the Meta Quest 2, with the wall text at the far end." loading="lazy" />
+        <figcaption>Dining room view through Meta Quest 2</figcaption>
+      </figure>
+    </div>
+
+    <!-- (v10: the project facts that were here moved into the top section, like Echo.) -->
+
+    <!-- ============================================================
+         PART 1: THE IDEA (v14: moved before the Room, so the why comes before the what). Three numbered ideas side by side, about the same length so they end level.
+         ============================================================ -->
+    <header class="page-pad part" id="idea">
+      <p class="part-n">The idea</p>
+      <h2>Why this table, and why VR.</h2>
+    </header>
+
+    <div class="page-pad ideas">
+      <section class="idea">
+        <h3><span class="n">01</span>A Slice of Now</h3>
+        <p>I am preserving this because the Eid table represents cultural transmission in a tangible way. The way my grandmother sets the table was learned from her mother, who learned it from her mother, so this tradition of hosting and creating a space where family and friends come together goes back generations.</p>
+        <p>I want the audience to leave the experience thinking, “I need to take more pictures of my grandparents,” or “I should ask my parents about their traditions.”</p>
+      </section>
+      <section class="idea">
+        <h3><span class="n">02</span>Why VR</h3>
+        <p>I decided to focus on VR instead of AR because I wanted total control over the environment, so I could transport the future visitor into a specific moment in time.</p>
+        <p>The isolation created by VR also works for my project, as the future visitor is meant to be alone, observing and experiencing an intimate family ritual that they were not originally part of.</p>
+      </section>
+      <section class="idea">
+        <h3><span class="n">03</span>Choice of Place &amp; Time</h3>
+        <p>I decided to focus on my grandmother’s dining room specifically because for my family and me, it is a place that seems to hold our family together. It feels important because it’s a place where people choose to be present with one another.</p>
+        <p>Nobody sat down and decided to preserve it. It just kept happening, year after year, because the people in that room kept showing up for each other.</p>
+      </section>
+    </div>
+
+    <!-- ============================================================
+         PART 2: THE ROOM. What the visitor finds in the room.
+         SPOT 5 and SPOT 6 are two of the text overlays from your scenes (the kachori one is already in).
+         Use portrait (4:5) crops of large screenshots, like the kachori image.
+         SPOT 7 to SPOT 9 are your Text, Image & Text, and Video & Text overlay examples.
+         ============================================================ -->
+    <header class="page-pad part part-split" id="room">
+      <div class="part-title">
+        <p class="part-n">The room</p>
+        <h2>Every object carries a story.</h2>
+      </div>
+      <div class="part-text">
+        <p>I varied the overlays by using different media for different objects depending on what I wanted to communicate to the viewer. For some objects, I used text alone as a description. For others I used an image overlay with a short caption to bring that warmth from the intimate real family photographs I had gathered during my research into the VR space itself. For other objects, I used video overlays with captions, bringing movement and sound into the scene.</p>
+        <p>I used the font Roboto and made all the text yellow to evoke warmth and the festivity of Eid itself. To keep the overlays consistent and make them feel like one system, I kept the text style and tone similar.</p>
+      </div>
+    </header>
+
+    <div class="page-pad text-overlays">
+
+      <!-- The breakfast counter: the scene you picked in October. Swap it for a sharper screenshot when you have one. -->
+      <article class="overlay">
+        <figure>
+          <img src="assets/img/kachori-counter.jpg" width="1192" height="1490" loading="lazy" alt="The breakfast counter in Still Warm: kachori, halwa and curry laid out under the family’s kachori story, written in yellow on the wall." />
+        </figure>
+        <h3><span class="n">Text overlay</span>The Breakfast Counter</h3>
+        <blockquote>
+          <p>“In our family, kachori is non-negotiable. Even after we moved to Lahore, we still get it from Karachi because it doesn’t taste the same. We eat it the same way every Eid morning, before the day really starts. My grandparents got it from the same place, and their parents before them. The city changed, the houses changed, but this never did. Some things you don’t compromise&nbsp;on.”</p>
+        </blockquote>
+      </article>
+
+      <!-- The kids' table: an image & text overlay, a family photo standing over the table. -->
+      <article class="overlay">
+        <figure style="--rw: 4; --rh: 5">
+          <img src="assets/img/kids-table-overlay.jpg" width="716" height="895" alt="The kids’ table in Still Warm: a family photo of the children in their Eid clothes stands over the table, with its story written in yellow below." loading="lazy" />
+        </figure>
+        <h3><span class="n">Image &amp; text overlay</span>The Kids’ Table</h3>
+        <blockquote>
+          <p>“The kids’ table. Loud, chaotic, the best seat in the house. You sat here until you were deemed old enough or until there was no room left at the main&nbsp;table.”</p>
+        </blockquote>
+      </article>
+
+      <!-- SPOT 6: the kunafa. v18: your kunafa video, silent, looping, no player controls. -->
+      <article class="overlay">
+        <figure style="--rw: 4; --rh: 5">
+          <video src="assets/video/kunafa.mp4" poster="assets/img/kunafa-poster.jpg" width="976" height="1342" autoplay muted loop playsinline preload="metadata" aria-label="The kunafa on the table in Still Warm, with a video of the kunafa being made playing on the wall behind it and its story written in yellow on the table."></video>
+        </figure>
+        <h3><span class="n">Video &amp; text overlay</span>The Kunafa</h3>
+        <blockquote>
+          <p>“Kunafa. My great-grandmother’s recipe, passed down through hands that somehow made it taste different every time and yet my grandmother’s was always the best. Eid 2026, far from home, I made it with a friend. It wasn’t the same. Nothing ever is.”</p>
+        </blockquote>
+      </article>
+
+    </div>
+
+    <!-- ============================================================
+         PART 3: PROCESS
+         Five phases. Each one: number and title on the left, a sentence or two on the right, then short
+         headed steps, each with its own pictures. No "Read more" folds.
+         ============================================================ -->
+    <header class="page-pad part part-split" id="process">
+      <div class="part-title">
+        <p class="part-n">Process</p>
+        <h2>From a floor plan to a room you can sit in.</h2>
+      </div>
+      <div class="part-text">
+        <p>Starting this project, I had no experience building for VR, no experience with Unreal Engine and no experience deploying to a headset.</p>
+      </div>
+    </header>
+
+    <div class="page-pad phases">
+
+      <!-- PHASE 1 (v18): no "Read more". The interest map next to your table-idea notes, then each idea with its own short heading. -->
+      <article class="phase" id="phase-1">
+        <div class="phase-head">
+          <h3><span class="n">01</span>Research</h3>
+          <div class="phase-text">
+            <p>At the start of this project, I created a few constellations of interest maps to decide what theme I wanted to focus on.</p>
+          </div>
+        </div>
+        <div class="row">
+          <figure style="--ar: 1.504">
+            <img src="assets/img/interest-maps.jpg" width="1179" height="784" alt="A hand-drawn constellation of interests map, with Eid, family, food and Pakistan among the branches." loading="lazy" />
+            <figcaption>Constellations of interest maps</figcaption>
+          </figure>
+          <figure style="--ar: 0.745">
+            <img src="assets/img/table-idea.jpg" width="1489" height="2000" alt="Handwritten notes headed The Table: the table as a literal object and a metaphor, how it changes from a Tuesday dinner to an Eid spread, and examples." loading="lazy" />
+            <figcaption>My notes on the table idea</figcaption>
+          </figure>
+        </div>
+        <div class="beat">
+          <h4>The table as an idea</h4>
+          <div class="beat-text">
+            <p>The idea I decided to go forward with explores the table as both a literal object and a powerful metaphor. What solidified it was looking for visual references for a topic that would be both personal and rich in content: I found pictures of my family and me around tables. We sit at a lot of tables, and I mean A LOT, whether for food, for green tea, chai or coffee after a meal, or just to chat.</p>
+            <p>The table in my time capsule isn’t a passive object. Instead, it actively shapes behavior: my grandmother insisting I eat more, the green tea cups brought out 20 minutes after lunch, the leftovers boxed away with care and sent to my home and my uncle’s home.</p>
+          </div>
+        </div>
+        <p class="phase-line">The table becomes an archive of values, relationships and identity.</p>
+      </article>
+
+      <!-- PHASE 2 (v19): the floor plan with its text, then the storyboard frame by frame with your text under each (from Storyboard.docx), then the paragraph about accuracy. -->
+      <article class="phase" id="phase-2">
+        <div class="phase-head">
+          <h3><span class="n">02</span>Experience Design</h3>
+          <div class="phase-text">
+            <p>Before modeling anything, I sketched how the room should feel and drew a floor plan of my grandmother’s dining room. The plan became my list of every object I would have to build.</p>
+          </div>
+        </div>
+        <div class="media-one plan">
+          <figure style="--rw: 2003; --rh: 1300">
+            <img src="assets/img/floor-plan.jpg" width="2003" height="1300" alt="Floor plan of the dining room and kitchen, with the long table, the island and the counter." loading="lazy" />
+            <figcaption>Floor plan</figcaption>
+          </figure>
+        </div>
+        <div class="beat">
+          <h4>Storyboard</h4>
+          <div class="beat-text">
+            <p>The storyboard shows how visitors would move through and experience the space.</p>
+          </div>
+        </div>
+        <div class="story-grid">
+          <figure>
+            <img src="assets/img/storyboard-grid.jpg" width="1816" height="1176" alt="Storyboard in four grey frames: 1, looking into the dining room past the glass doors; 2, the table and chairs up close; 3, the kitchen counter; 4, the small table by the kitchen island." loading="lazy" />
+          </figure>
+          <ol class="story-list">
+            <li><span class="n">1</span><div>
+                <p>The viewer enters the dining room. The space opens up in front of them, with a table set with food and another, smaller table in the distance.</p>
+            </div></li>
+            <li><span class="n">2</span><div>
+                <p>After taking a moment to look around, the visitor moves toward the table and sits. The surface is filled with food and desserts, arranged like a brunch spread at my grandmother’s house on Eid. A focused light draws attention to the table, making it feel central and significant. The viewer chooses a seat, but seats are assigned, so they have to test where they can sit.</p>
+            </div></li>
+            <li><span class="n">3</span><div>
+                <p>When the visitor shifts their perspective, the room comes into sharper focus. Near the kitchen, a small table comes into view. It’s alive with color, audio and visuals of children. This table has its own importance: it’s apart yet intentional, a space made just for the children, to include them in tradition and make them feel they belong to something larger and special. Fragments of conversation fill the air with an energy that feels present only on Eid:</p>
+                <ul class="convo">
+                  <li>“Look at my gharara”</li>
+                  <li>“Did you get mehandi?” “I got it on all four sides”</li>
+                  <li>“Do you guys want to swim after everyone goes to sleep?” “Yeah!!”</li>
+                </ul>
+            </div></li>
+            <li><span class="n">4</span><div>
+                <p>The visitor moves closer to the kitchen and sees everything in motion. Near the kitchen there’s a door to the bigger kitchen, but the visitor can’t go through it. At this point the visitor understands the whole space and why it matters.</p>
+            </div></li>
+          </ol>
+        </div>
+        <div class="beat">
+          <h4>Getting it right</h4>
+          <div class="beat-text">
+            <p>I wanted it to be as close a representation as possible, because authenticity is central to preserving memory accurately. My goal was that if my family saw this experience, they would immediately recognize it as ours.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- PHASE 3, MODELLING (v20): the room taking shape and single objects (as in v18), then your material node setups.
+           The finished Blender room is in Part 4, The Final Space, next to the finished Unreal room. -->
+      <article class="phase" id="phase-modelling">
+        <div class="phase-head">
+          <h3><span class="n">03</span>Modeling</h3>
+          <div class="phase-text">
+            <p>I built every object myself in Blender, one at a time, starting from simple shapes and shaping them with modifiers. I made the room and its largest pieces first, then came back for the details that make it hers: the chandeliers, the mirrors, the vases and the shelves.</p>
+          </div>
+        </div>
+        <div class="beat">
+          <h4>The room takes shape</h4>
+        </div>
+        <div class="row">
+          <figure style="--ar: 1.686">
+            <img src="assets/img/spring-dining.jpg" width="2000" height="1186" alt="A Blender view past the glass doors to the long table, the teal chairs and the kitchen beyond." loading="lazy" />
+            <figcaption>The table and chairs, seen from the doors</figcaption>
+          </figure>
+          <figure style="--ar: 1.706">
+            <img src="assets/img/spring-kitchen.jpg" width="2000" height="1172" alt="The kitchen in Blender: the island with black chairs, the extractor hood, cabinets and the fridge." loading="lazy" />
+            <figcaption>The kitchen</figcaption>
+          </figure>
+          <figure style="--ar: 0.993">
+            <img src="assets/img/spring-doors.jpg" width="1069" height="1077" alt="The dining room through the glass doors, with the kitchen behind it." loading="lazy" />
+            <figcaption>Through the glass doors</figcaption>
+          </figure>
+        </div>
+        <div class="beat">
+          <h4>One object at a time</h4>
+        </div>
+        <div class="row">
+          <figure style="--ar: 0.669">
+            <img src="assets/img/obj-table.jpg" width="754" height="1127" alt="The dining table and its ten teal chairs seen from above in Blender." loading="lazy" />
+            <figcaption>The table and chairs</figcaption>
+          </figure>
+          <figure style="--ar: 1.078">
+            <img src="assets/img/obj-carved-door.jpg" width="1358" height="1260" alt="A carved wooden door frame with three glass panels, modelled in Blender." loading="lazy" />
+            <figcaption>The carved door</figcaption>
+          </figure>
+          <figure style="--ar: 1.009">
+            <img src="assets/img/obj-glass-doors.jpg" width="1332" height="1320" alt="The four-panel glass doors with dark wooden frames, modelled in Blender." loading="lazy" />
+            <figcaption>The glass doors</figcaption>
+          </figure>
+          <figure style="--ar: 0.695">
+            <img src="assets/img/obj-fridge.jpg" width="762" height="1096" alt="The steel fridge, modelled in Blender." loading="lazy" />
+            <figcaption>The fridge</figcaption>
+          </figure>
+          <figure style="--ar: 0.999">
+            <img src="assets/img/room-hood.jpg" width="985" height="986" alt="The steel extractor hood above the kitchen island in Blender." loading="lazy" />
+            <figcaption>The extractor hood</figcaption>
+          </figure>
+        </div>
+        <div class="beat">
+          <h4>Matching the materials</h4>
+          <div class="beat-text">
+            <p>Photos of the real room sat beside each model until the two matched. I picked colors by their RGB values and built each material from nodes, so the chairs, the marble, the kitchen cabinets and the wooden doors would read as the real ones.</p>
+          </div>
+        </div>
+        <div class="row">
+          <figure style="--ar: 2.71">
+            <img src="assets/img/nodes-chair.jpg" width="2000" height="738" alt="Blender node setup for the black chairs: a bump and noise texture through a colour ramp into the surface shader." loading="lazy" />
+            <figcaption>The black chairs</figcaption>
+          </figure>
+          <figure style="--ar: 1.921">
+            <img src="assets/img/nodes-marble.jpg" width="2000" height="1041" alt="Blender node setup for the marble: a noise texture through two colour ramps into the surface shader." loading="lazy" />
+            <figcaption>The marble</figcaption>
+          </figure>
+        </div>
+        <div class="row">
+          <figure style="--ar: 2.721">
+            <img src="assets/img/nodes-cabinets.jpg" width="2000" height="735" alt="Blender node setup for the kitchen cabinets: texture coordinates, mapping and noise through a colour ramp." loading="lazy" />
+            <figcaption>The kitchen cabinets</figcaption>
+          </figure>
+          <figure style="--ar: 2.342">
+            <img src="assets/img/nodes-door-wood.jpg" width="2000" height="854" alt="Blender node setup for the door wood: a wave texture through a colour ramp into the surface shader." loading="lazy" />
+            <figcaption>The door wood</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <!-- PHASE 4, DEVELOPMENT (v18): Unity and why it failed, the change of engine set large, Unreal's own problems (easier to solve),
+           then the overlays. The finished Unreal room is in Part 4. Text in new words is from your journal's facts. -->
+      <article class="phase" id="phase-3">
+        <div class="phase-head">
+          <h3><span class="n">04</span>Development</h3>
+          <div class="phase-text">
+            <p>I started building the experience in Unity, then moved the whole project to Unreal Engine. These are the problems that decided it, and the ones that came after.</p>
+          </div>
+        </div>
+        <div class="beat">
+          <h4>Building in Unity</h4>
+          <div class="beat-text">
+            <p>The materials in the Unity scene were flat and dull. Textures that looked considered and warm in Blender looked washed out and simply wrong in Unity.</p>
+            <p>Unity couldn’t read the node-based materials I had built in Blender, so it stripped the textures away. I tried reassigning them, rebuilding them inside Unity, and baking every node texture into a flat image before exporting. Each fix got closer, but the room still came in cold.</p>
+            <p>The room had a coldness to it. It didn’t evoke any sense of warmth, the complete opposite of what the project was supposed to feel like and the emotions it was meant to evoke in the viewer.</p>
+          </div>
+        </div>
+        <div class="row">
+          <figure style="--ar: 2.295">
+            <img src="assets/img/unity-collage.jpg" width="1010" height="440" alt="Six Unity screenshots: a magenta sky where materials failed to load, a model that came in tiny and blank, flat white geometry and cold light." loading="lazy" />
+            <figcaption><span class="tag-bad">Problems in Unity</span> Missing materials (the magenta sky), a model that came in tiny and blank, and flat, cold light</figcaption>
+          </figure>
+          <figure style="--ar: 1.542">
+            <img src="assets/img/unity-import.jpg" width="1215" height="788" alt="The Unity editor with the dining room imported as a small white model with no materials." loading="lazy" />
+            <figcaption><span class="tag-bad">Problem in Unity</span> The room imported without its materials</figcaption>
+          </figure>
+        </div>
+        <div class="turn">
+          <p class="turn-k">A change of engine</p>
+          <p class="turn-line">A reconstructed dining room on Eid needed warmth, and Unity couldn’t give it. So I moved the whole project to Unreal&nbsp;Engine.</p>
+        </div>
+        <div class="beat">
+          <h4>Unreal: new problems, easier to solve</h4>
+          <div class="beat-text">
+            <p>When I opened Unreal Engine for the first time, the viewport felt familiar in a way Unity never did. Its interface felt a lot like Blender’s.</p>
+            <p>The switch didn’t make the problems disappear. Lighting had to be rebuilt as the scene changed, and on the headset the scale was off: the table and chairs felt too tall, the kitchen too small, and the ceiling fan cut straight through the flower vase. The difference was that I could see why each one happened and how to fix it.</p>
+            <p>I connected the headset to my Mac with a data cable and used Unreal’s Quick Launch option to deploy directly to the headset from within the software. Every fix went straight onto the Quest 2, so I could check it in the room itself instead of guessing.</p>
+          </div>
+        </div>
+        <div class="row">
+          <figure style="--ar: 1.5">
+            <img src="assets/img/unreal-textured.jpg" width="1814" height="1209" alt="An early pass of the dining room in Unreal Engine, with the teal chairs, the striped floor and flat light." loading="lazy" />
+            <figcaption><span class="tag-bad">Problem in Unreal</span> An early pass, with the scale and light still off</figcaption>
+          </figure>
+          <figure style="--ar: 1.286">
+            <img src="assets/img/unreal-lighting.jpg" width="1800" height="1400" alt="The Unreal viewport with a red warning that lighting needs to be rebuilt, over a floor without its texture." loading="lazy" />
+            <figcaption><span class="tag-bad">Problem in Unreal</span> Lighting that needed rebuilding</figcaption>
+          </figure>
+          <figure style="--ar: 1.778">
+            <img src="assets/img/fan-vase.jpg" width="1040" height="585" alt="The flower vase on the table with the ceiling fan cutting through it." loading="lazy" />
+            <figcaption><span class="tag-bad">Problem in Unreal</span> Scale in the headset: the ceiling fan cutting through the flower vase</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <!-- PHASE 5, USER TESTING (v18): feedback and what changed, then the testers. The wall text now opens Part 4. -->
+      <article class="phase" id="phase-4">
+        <div class="phase-head">
+          <h3><span class="n">05</span>User Testing</h3>
+          <div class="phase-text">
+            <p>At this stage, I moved on to testing. I connected the project to the headset and explored the space myself and with some of my friends.</p>
+            <p>One of the clearest conclusions from my professor’s feedback and earlier user testing was that I needed to give context for what the user is seeing, where and why.</p>
+          </div>
+        </div>
+        <div class="findings">
+          <div class="finding">
+            <p class="k">Feedback</p>
+            <p>The most consistent feedback was that visitors wanted context before being dropped into the space. Going straight into the dining room left them disoriented.</p>
+          </div>
+          <div class="finding">
+            <p class="k">What changed</p>
+            <p>I placed the wall text at the start of the experience and planned for it to be visible from anywhere in the room, so visitors could refer back to it if needed.</p>
+          </div>
+          <div class="finding">
+            <p class="k">Feedback</p>
+            <p>When I tried it on my own, it didn’t feel as if I was sitting at the table. It felt more like I was floating near it, standing away from it.</p>
+          </div>
+          <div class="finding">
+            <p class="k">What changed</p>
+            <p>Because I could deploy and test so easily, I fixed this quickly: I lowered the camera so you feel seated at the table, and made it possible to actually interact with the objects and look at the videos and pictures.</p>
+          </div>
+        </div>
+        <div class="testers">
+          <figure>
+            <img src="assets/img/tester-shreya.jpg" width="1200" height="1600" alt="Shreya Babel seated in the headset, holding both controllers." loading="lazy" />
+            <figcaption>User testing with Shreya Babel, GDC student at Chelsea College of Arts</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/img/tester-aisha.jpg" width="1200" height="1600" alt="Aisha Nassar on a sofa in the headset, using the controllers." loading="lazy" />
+            <figcaption>User testing with Aisha Nassar, Product Design student at Central Saint Martins</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/img/tester-eva.jpg" width="1200" height="1600" alt="Eva Li in the headset, holding a controller in each hand." loading="lazy" />
+            <figcaption>User testing with Eva Li, GDC student at Chelsea College of Arts</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/img/tester-alinah.jpg" width="1200" height="1600" alt="Alinah in the headset, testing the space." loading="lazy" />
+            <figcaption>Me (Alinah Danish) testing the space</figcaption>
+          </figure>
+        </div>
+      </article>
+
+    </div>
+
+    <!-- ============================================================
+         PART 4: THE FINAL SPACE (v18). The wall text that came out of user testing, the finished room in Unreal,
+         then the same room in Blender, rebuilt from your original screenshots.
+         ============================================================ -->
+    <header class="page-pad part part-split" id="final">
+      <div class="part-title">
+        <p class="part-n">The final space</p>
+        <h2>The finished room.</h2>
+      </div>
+      <div class="part-text">
+        <p class="part-lead">The goal was to take my real, personal and intimate memory and make it inhabitable for someone else.</p>
+      </div>
+    </header>
+    <div class="page-pad final">
+        <div class="beat first">
+          <h4>In Unreal Engine</h4>
+        </div>
+        <div class="row">
+          <figure style="--ar: 1.778">
+            <img src="assets/img/wall-text.jpg" width="1780" height="1001" alt="The wall text that greets visitors: Still Warm by Alinah Danish (2026), with a short introduction." loading="lazy" />
+            <figcaption>The wall text at the start, added after user testing</figcaption>
+          </figure>
+          <figure style="--ar: 1.584">
+            <img src="assets/img/final-entrance.jpg" width="2000" height="1263" alt="The finished dining room in Unreal: the long table with its runner, teal chairs, chandeliers and the wall text at the far end." loading="lazy" />
+            <figcaption>The dining room</figcaption>
+          </figure>
+          <figure style="--ar: 1.295">
+            <img src="assets/img/final-table.jpg" width="2000" height="1544" alt="The dining table in Unreal under a crystal chandelier, with Dada’s seat story in yellow above the table." loading="lazy" />
+            <figcaption>The dining table</figcaption>
+          </figure>
+        </div>
+        <div class="row">
+          <figure style="--ar: 1.221">
+            <img src="assets/img/final-counter.jpg" width="1638" height="1342" alt="The breakfast counter in Unreal with kachori, halwa and curry under the kachori story in yellow." loading="lazy" />
+            <figcaption>The breakfast counter</figcaption>
+          </figure>
+          <figure style="--ar: 1.486">
+            <img src="assets/img/final-kids.jpg" width="2000" height="1346" alt="The kids’ table in the kitchen in Unreal, with the photo of the children standing over it." loading="lazy" />
+            <figcaption>The kids’ table</figcaption>
+          </figure>
+          <figure style="--ar: 1.623">
+            <img src="assets/img/final-kitchen-view.jpg" width="2000" height="1232" alt="The view from the dining room through to the kitchen in Unreal." loading="lazy" />
+            <figcaption>Through to the kitchen</figcaption>
+          </figure>
+        </div>
+        <div class="beat">
+          <h4>In Blender</h4>
+        </div>
+        <div class="row">
+          <figure style="--ar: 1.85">
+            <img src="assets/img/blender-dining.jpg" width="2000" height="1081" alt="The dining room in Blender: the long table, teal chairs, chandeliers, the air conditioner and the carved doors." loading="lazy" />
+            <figcaption>The dining room</figcaption>
+          </figure>
+          <figure style="--ar: 1.427">
+            <img src="assets/img/blender-doors.jpg" width="1578" height="1106" alt="The glass doors in Blender, with the table and teal chairs behind them." loading="lazy" />
+            <figcaption>The glass doors</figcaption>
+          </figure>
+          <figure style="--ar: 1.685">
+            <img src="assets/img/blender-plan.jpg" width="1800" height="1068" alt="The whole room from above in Blender: the table and ceiling fan on the left, the kitchen on the right." loading="lazy" />
+            <figcaption>The whole room from above</figcaption>
+          </figure>
+        </div>
+        <div class="row">
+          <figure style="--ar: 1.263">
+            <img src="assets/img/blender-to-kitchen.jpg" width="1710" height="1354" alt="From the dining room through to the kitchen in Blender, under the ceiling fan and chandeliers." loading="lazy" />
+            <figcaption>Through to the kitchen</figcaption>
+          </figure>
+          <figure style="--ar: 1.252">
+            <img src="assets/img/blender-kitchen.jpg" width="1660" height="1326" alt="The kitchen in Blender: the island, black chairs, the fridge and the extractor hood between two wooden doors." loading="lazy" />
+            <figcaption>The kitchen</figcaption>
+          </figure>
+          <figure style="--ar: 1.875">
+            <img src="assets/img/blender-ceiling.jpg" width="1294" height="690" alt="The ceiling plan in Blender: the wooden beams, the fan and the two chandeliers." loading="lazy" />
+            <figcaption>The ceiling</figcaption>
+          </figure>
+        </div>
+    </div>
+
+    <!-- ============================================================
+         PART 5, THE WALKTHROUGH (v18: before the reflection). v23: it loops silently, with the player controls back (sound only if a visitor turns it on); was: no player controls and no hover effect. Swap in your new Unreal recording when it's ready.
+         ============================================================ -->
+    <header class="page-pad part" id="walkthrough">
+      <p class="part-n">Walkthrough</p>
+      <h2>Inside the headset.</h2>
+    </header>
+    <div class="page-pad media-one walk">
+      <figure style="--rw: 16; --rh: 9">
+        <video src="assets/video/walkthrough.mp4" poster="assets/img/walkthrough-poster.jpg" width="1280" height="720" autoplay muted loop playsinline controls preload="metadata" aria-label="Walkthrough of Still Warm in the headset, 2 minutes 42 seconds: the wall text, the dining table, the breakfast counter, the kunafa, the kids’ table and the kitchen."></video>
+        <figcaption>Walkthrough in the Meta Quest 2</figcaption>
+      </figure>
+    </div>
+
+    <!-- ============================================================
+         PART 6: REFLECTION (v18: now the last part, after the walkthrough)
+         ============================================================ -->
+    <header class="page-pad part part-split" id="reflection">
+      <div class="part-title">
+        <p class="part-n">Reflection</p>
+        <h2>More objects, more stories.</h2>
+      </div>
+      <div class="part-text">
+        <p>I learned not to get too attached to a particular solution. I came in with plans for how the interactions would look and work, and which engine I would use, and almost all of them were disrupted.</p>
+        <p>If I were to continue developing this project, I believe the most meaningful step would be to expand the interactions by adding more objects, more stories and more of the specific details that make this room my own.</p>
+        <details class="more refs">
+          <summary><span class="when-closed">Bibliography</span><span class="when-open">Hide bibliography</span></summary>
+          <ul>
+            <li>Aardman Animations (2025) Inside Aardman. Young V&amp;A, London. Viewed 03 March 2026.</li>
+            <li>Baudrillard, J. (1996) The system of objects. Translated by J. Benedict. London: Verso.</li>
+            <li>Dunne, A. and Raby, F. (2013) Speculative everything: design, fiction, and social dreaming. Cambridge, MA: The MIT Press.</li>
+            <li>Gell, A. (1998) Art and agency: an anthropological theory. Oxford: Clarendon Press.</li>
+            <li>Kopytoff, I. (1986) ‘The cultural biography of things: commoditization as process’, in Appadurai, A. (ed.) The social life of things: commodities in cultural perspective. Cambridge: Cambridge University Press, pp. 64–91.</li>
+            <li>Norman, D. (2013) The design of everyday things. Revised and expanded edition. New York: Basic Books.</li>
+          </ul>
+        </details>
+      </div>
+    </header>
+
+
+  </main>
+
+
+  <script src="still-warm.js"></script>
+  <script>
+    /* Your name goes back to the home page at the spot you left it.
+       If you came from the home page, it steps back in history (the browser keeps your place);
+       otherwise it opens the home page and it scrolls to where you last were. */
+    (function () {
+      var a = document.querySelector('.header-section .brand a, .brand-solo');
+      if (!a) return;
+      a.addEventListener('click', function (e) {
+        try {
+          var ref = new URL(document.referrer);
+          var home = new URL(a.href, location.href);
+          var norm = function (p) { return p.replace(/index\.html$/, ''); };
+          if (ref.origin === location.origin && norm(ref.pathname) === norm(home.pathname) && history.length > 1) {
+            e.preventDefault();
+            history.back();
+          }
+        } catch (err) {}
+      });
+    })();
+  </script>
+  <script src="../site/back-to-top.js"></script>
+</body>
+</html>

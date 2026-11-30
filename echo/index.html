@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Echo — Alinah Danish</title>
+  <meta name="description" content="Echo is an app in development where children practice speech sounds by helping a character finish a story. A UX case study by Alinah Danish." />
+  <meta property="og:title" content="Echo — Alinah Danish" />
+  <meta property="og:description" content="Children practice speech sounds by helping a character finish a story." />
+  <!-- ADD (optional): the picture that shows when someone shares the link.
+  <meta property="og:image" content="assets/img/cover.jpg" />
+  -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300..700&family=Questrial&family=Roboto:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="echo.css" />
+</head>
+<body>
+
+  <!--
+    HOW TO FILL IN THIS PAGE
+    - Every gray box is an empty numbered spot: search this file for "Spot 1" (1 left: the app walkthrough).
+    - Put pictures in assets/img and videos in assets/video.
+    - A PICTURE: replace the spot's <div class="slot">…</div> with
+        <img src="assets/img/NAME.png" width="1179" height="2556" alt="[What the picture shows]" loading="lazy" />
+      width and height are your picture's real size in pixels.
+    - PHONE SPOTS (the rounded ones) take the phone only: a framed phone mockup on a transparent background,
+      or a plain screen from Figma. No scene or colored background. A mockup is never trimmed.
+    - WIDE SPOTS take scenes and boards. They're trimmed evenly to the box.
+    - A SILENT CLIP with the play/pause cursor:
+        <video data-pp src="assets/video/NAME.mp4" width="1920" height="1080" muted loop playsinline controls preload="metadata" aria-label="[What the clip shows]"></video>
+    - A VIDEO WITH SOUND:
+        <video src="assets/video/NAME.mp4" width="1920" height="1080" controls playsinline preload="metadata" aria-label="[What the video shows]"></video>
+    - Only pictures inside <figure class="zoom"> open large when clicked (the dense research boards).
+    - Your screens are in assets/img/screens, boards in boards, characters in characters, stories in stories, design board pictures in design.
+    - TRY ANOTHER ACCENT: <body class="accent-blue"> uses Echo's brand blue instead of its yellow.
+    - TRY A LIGHT RESEARCH SECTION: change <body> to <body class="light-boards">. Remove it to go back to black.
+    - Paragraphs marked "DRAFT" were written by Claude from your Echo PDFs, your live Echo page and your
+      earlier answers. Rewrite them in your own words before using this page for applications, and check each fact.
+    - Text in [square brackets] still needs you.
+    - AI CREDIT: wherever story or character art appears, keep "art generated with Flora Fauna AI" nearby.
+  -->
+
+  <a class="skip" href="#main">Skip to content</a>
+
+
+  <!-- SECTION RAIL: lines on the right that jump to each section. On narrower screens it's the "Sections" button. -->
+  <nav class="toc" id="toc" aria-label="Sections of this project">
+    <ol>
+      <li><a href="#intro"><span class="tick"></span><span class="label">Echo</span></a></li>
+      <li><a href="#challenge"><span class="tick"></span><span class="label">The Challenge</span></a></li>
+      <li><a href="#hmw"><span class="tick"></span><span class="label">How Might We</span></a></li>
+      <li><a href="#how"><span class="tick"></span><span class="label">How It Works</span></a></li>
+      <li><a href="#research"><span class="tick"></span><span class="label">Research</span></a></li>
+      <li><a href="#process"><span class="tick"></span><span class="label">Design Process</span></a></li>
+      <li><a href="#testing"><span class="tick"></span><span class="label">User Testing</span></a></li>
+      <li><a href="#brand"><span class="tick"></span><span class="label">Brand</span></a></li>
+      <li><a href="#design"><span class="tick"></span><span class="label">Visual Design</span></a></li>
+      <li><a href="#stories"><span class="tick"></span><span class="label">Characters and Stories</span></a></li>
+      <li><a href="#final"><span class="tick"></span><span class="label">Prototype</span></a></li>
+      <li><a href="#next"><span class="tick"></span><span class="label">Now and Next</span></a></li>
+      <li><a href="#reflection"><span class="tick"></span><span class="label">Reflection</span></a></li>
+    </ol>
+  </nav>
+  <button class="toc-toggle" id="tocToggle" aria-expanded="false" aria-controls="toc">Sections</button>
+
+
+  <!-- HEADER: your name (back to the home page) on the left, About on the right. -->
+  <div class="menu-overlay" id="menuOverlay"></div>
+  <header class="header-section">
+    <div class="brand"><a href="../index.html">Alinah Danish</a></div>
+    <nav class="nav-group" aria-label="Main">
+      <a href="../about.html">About</a>
+    </nav>
+  </header>
+
+
+
+  <main id="main">
+
+    <!-- OPENING: the marketing video is the header. The still before it plays is assets/img/marketing-poster.jpg (the Echo moment).
+         The earlier hero picture is still in assets/img/hero.jpg. -->
+    <section class="page-pad opening" id="intro">
+      <div class="op-row">
+        <div class="op-name">
+          <h1>Echo</h1>
+          <!-- CREDIT LINE. No course or professor name. -->
+          <p class="op-credit">Began as a university project. Continued on my&nbsp;own.</p>
+        </div>
+        <!-- PROJECT INFO: four facts. The course is in the credit line at the end of the page. -->
+        <dl class="op-info">
+          <div><dt>Discipline</dt><dd>Product design</dd></div>
+          <div><dt>Role</dt><dd>Solo: research, UI/UX, branding</dd></div>
+          <div><dt>Timeline</dt><dd>Aug 2025 – now</dd></div>
+          <div><dt>Tools</dt><dd>Figma, Adobe Illustrator, Photoshop, After Effects</dd></div>
+          <!-- DRAFT -->
+          <div><dt>Status</dt><dd>Building the MVP, school testing next</dd></div>
+        </dl>
+        <div class="op-desc">
+          <!-- What Echo is, in two sentences. The problem is the Challenge headline below. -->
+          <p>Echo is a read-along story app for children aged 3 to 8 with speech sound disorders. When a character pauses the story, the child helps by saying a word with their target sound, so practice at home feels like&nbsp;play.</p>
+          <!-- Jump buttons: to the prototype walkthrough and to where Echo is now and going -->
+          <p class="op-jumps"><a href="#final">Watch the prototype <span aria-hidden="true">&darr;</span></a><a href="#next">Where Echo is going <span aria-hidden="true">&darr;</span></a></p>
+        </div>
+      </div>
+      <figure class="op-fig">
+        <div class="op-media hero-video">
+          <!-- MARKETING VIDEO: plays by itself on a loop, muted (browsers only allow that). Hover, or tab to it, for pause, sound and volume.
+               When your After Effects version is ready, export it as assets/video/echo-marketing-video.mp4 (same name) to replace this one. -->
+          <video src="assets/video/echo-marketing-video.mp4" poster="assets/img/marketing-poster.jpg" width="1920" height="1080" autoplay muted loop playsinline preload="auto" aria-label="Echo marketing video, 32 seconds with music: meet the four friends, an Echo moment where Ruby asks the child to say rocket, the five stories, badges, and the parent's progress screen."></video>
+          <div class="hv-controls">
+            <button class="hv-btn hv-play" type="button" aria-label="Pause"><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg></button>
+            <button class="hv-btn hv-sound" type="button" aria-label="Turn sound on"><svg class="i-sound" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 9.5v5h3.8l4.7 4V5.5l-4.7 4z"/><path class="w" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/></svg><svg class="i-muted" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 9.5v5h3.8l4.7 4V5.5l-4.7 4z"/><path class="w" d="M15.5 9.5l5 5M20.5 9.5l-5 5"/></svg></button>
+            <label class="hv-vol-wrap"><span class="visually-hidden">Volume</span><input class="hv-vol" type="range" min="0" max="1" step="0.05" value="0" /></label>
+          </div>
+        </div>
+        <figcaption>Marketing video, made in After Effects.</figcaption>
+      </figure>
+    </section>
+
+    <!-- ============ 1. THE CHALLENGE ============ -->
+    <header class="page-pad part part-split" id="challenge">
+      <div class="part-title">
+        <p class="part-n">The challenge</p>
+        <h2>Between therapy sessions, speech practice falls to parents.</h2>
+      </div>
+      <div class="part-text">
+        <!-- DRAFT -->
+        <p>Children with speech sound disorders benefit most from early and consistent intervention. The PACT model (Parents and Children Together) puts families at the center of therapy, but current tools don’t help parents understand, sustain or track practice at home.</p>
+      </div>
+    </header>
+
+    <!-- DRAFT -->
+    <div class="page-pad ideas space">
+      <section class="idea">
+        <h3><span class="n">01</span>Parents Aren’t Sure</h3>
+        <p>They worry about reinforcing the wrong sound, and practice starts to feel like homework.</p>
+      </section>
+      <section class="idea">
+        <h3><span class="n">02</span>Children Switch Off</h3>
+        <p>Structured activity holds a young child for 10 to 15 minutes at most.</p>
+      </section>
+      <section class="idea">
+        <h3><span class="n">03</span>Tools Miss the Home</h3>
+        <p>Many are built for clinicians, with drills, percentages and jargon.</p>
+      </section>
+    </div>
+
+    <!-- ============ 2. HOW MIGHT WE: your question, word for word from your live Echo page ============ -->
+    <section class="page-pad goal" id="hmw">
+      <p class="k">How might we</p>
+      <p>Help parents and children work together to engage in structured, interactive, and accessible home-based speech&nbsp;therapy?</p>
+    </section>
+
+    <!-- ============ 3. VALUE PROPOSITION: your words from your live Echo page ============ -->
+    <section class="page-pad goal value" id="value">
+      <p class="k">Value proposition</p>
+      <p class="big">Making speech practice playful, simple, and purposeful.</p>
+      <p class="sub">By combining evidence-based speech strategies with interactive storytelling, Echo helps children practice speech sounds through short stories and play-based exercises.</p>
+    </section>
+
+    <!-- ============ 4. HOW IT WORKS ============ -->
+    <header class="page-pad part part-split" id="how">
+      <div class="part-title">
+        <p class="part-n">How it works <span class="tag mvp">The loop the MVP builds</span></p>
+        <h2>A story that stops and asks the child for help.</h2>
+      </div>
+      <div class="part-text">
+        <!-- DRAFT -->
+        <p>A parent runs it and a child plays it, side by side. One session takes 10 to 15 minutes.</p>
+      </div>
+    </header>
+
+    <!-- DRAFT -->
+    <div class="page-pad">
+      <div class="phones">
+        <figure>
+          <img src="assets/img/Home.jpg" width="1179" height="2556" alt="The home screen: Welcome back Isla, one featured story called The Lost Star, labeled /r/ sounds and 10 minutes, with a Read Now button." loading="lazy" />
+          <p class="k">01</p>
+          <h3>Pick a story</h3>
+          <p>The parent picks a story matched to the sound the child is working on.</p>
+        </figure>
+        <figure>
+          <img src="assets/img/screens/story-04.jpg" width="1176" height="2550" alt="A story page: Ruby stands by the cardboard rocket and says: I need your help! Can you say rocket with me?" loading="lazy" />
+          <p class="k">02</p>
+          <h3>Say the word</h3>
+          <p>The story pauses at an Echo moment. The child says the word, and the character answers. There’s no score.</p>
+        </figure>
+        <figure>
+          <img src="assets/img/screens/progress.jpg" width="1170" height="2542" alt="The parent’s progress screen: 1 of 10 practices of the /s/ sound, with sounds sorted into strong, emerging and needs practice." loading="lazy" />
+          <p class="k">03</p>
+          <h3>See the practice</h3>
+          <p>The parent sees what was practiced, in plain words.</p>
+        </figure>
+      </div>
+      <p class="note center"><span class="tag">Prototype screens</span> Designed in Figma. Narration, recording and the parent summary are being built in the MVP.</p>
+    </div>
+
+    <!-- ============ 5. RESEARCH. Pictures in figures with class="zoom" open large when clicked. ============ -->
+    <div class="band">
+    <header class="page-pad part part-split" id="research">
+      <div class="part-title">
+        <p class="part-n">Research</p>
+        <h2>No app I reviewed put speech practice inside a story.</h2>
+      </div>
+      <div class="part-text">
+        <!-- DRAFT -->
+        <p>I compared six apps, got to know a parent and a child through personas, mapped their journey, and drafted a business model.</p>
+      </div>
+    </header>
+    <div class="page-pad media-one space">
+      <figure class="zoom" style="--rw: 3200; --rh: 1930">
+        <img src="assets/img/clean/competitive-analysis.jpg" width="3200" height="1930" alt="Competitive analysis table comparing Speech Blubs, Articulation Station Hive, Epic, Wonderscope, Speechify and Novel Effect on strengths, weaknesses, AR, interactivity, story format and speech practice." loading="lazy" />
+        <figcaption>Competitive analysis: three direct and three indirect apps</figcaption>
+      </figure>
+    </div>
+
+    <div class="page-pad subhead">
+      <h3>Two people share one session</h3>
+      <!-- DRAFT -->
+      <p>A parent who wants to help, and a child who wants to play. The app has to work for both at once.</p>
+    </div>
+    <!-- Sofia and Isla are personas, not real people. The quotes are from your empathy maps. -->
+    <div class="page-pad people">
+      <section class="person">
+        <blockquote>&ldquo;I don’t know if I am correcting her the right way.&rdquo;</blockquote>
+        <p class="who">Sofia, 30, working parent (persona)</p>
+        <p class="line">Facing a months-long wait and private fees, she practices with her daughter using flashcards.</p>
+        <figure class="zoom persona">
+          <img src="assets/img/boards/persona-sofia.jpg" width="1168" height="547" alt="Persona for Sofia: her story, goals, needs, wants, fears and comfort with technology." loading="lazy" />
+          <figcaption>Sofia&rsquo;s persona</figcaption>
+        </figure>
+        <figure class="zoom empathy">
+          <img src="assets/img/boards/empathy-sofia.jpg" width="1393" height="778" alt="Empathy map for Sofia: what she says, thinks, does and feels, with pains and gains." loading="lazy" />
+          <figcaption>Sofia&rsquo;s empathy map</figcaption>
+        </figure>
+      </section>
+      <section class="person">
+        <blockquote>&ldquo;I don’t want to do more flashcards!&rdquo;</blockquote>
+        <p class="who">Isla, 4, her daughter (persona)</p>
+        <p class="line">She says “wabbit” for rabbit, gets shy when asked to repeat, and wants to play, not practice.</p>
+        <figure class="zoom persona">
+          <img src="assets/img/boards/persona-isla.jpg" width="1190" height="543" alt="Persona for Isla: her story, goals, needs, wants, fears and comfort with technology." loading="lazy" />
+          <figcaption>Isla&rsquo;s persona</figcaption>
+        </figure>
+        <figure class="zoom empathy">
+          <img src="assets/img/boards/empathy-isla.jpg" width="1393" height="772" alt="Empathy map for Isla: what she says, thinks, does and feels, with pains and gains." loading="lazy" />
+          <figcaption>Isla&rsquo;s empathy map</figcaption>
+        </figure>
+      </section>
+    </div>
+
+    <div class="page-pad subhead">
+      <h3>Their journey</h3>
+      <!-- DRAFT -->
+      <p>Sofia and Isla's path through the app, from setting it up to seeing progress, and where each of them feel.</p>
+    </div>
+    <div class="page-pad media-one space-sm">
+      <figure class="zoom" style="--rw: 3200; --rh: 1517">
+        <img src="assets/img/boards/user-journey.jpg" width="3200" height="1517" alt="User journey map: onboarding, story discovery, reading and listening, exercises, and rewards and progress, with the parent’s and the child’s feelings at each stage and their actions below." loading="lazy" />
+        <figcaption>User journey map</figcaption>
+      </figure>
+    </div>
+
+    <!-- DRAFT -->
+    <div class="page-pad">
+      <ul class="links">
+        <li class="head" aria-hidden="true"><span class="from">What I found</span><span class="arrow"></span><span class="to">What I designed</span></li>
+        <li><span class="from">Sofia isn’t sure she’s correcting the right way</span><span class="arrow" aria-hidden="true">&rarr;</span><span class="to">A summary in plain words, and no score</span></li>
+        <li><span class="from">Isla is bored by flashcards</span><span class="arrow" aria-hidden="true">&rarr;</span><span class="to">Practice lives inside a story</span></li>
+        <li><span class="from">Isla needs help with instructions</span><span class="arrow" aria-hidden="true">&rarr;</span><span class="to">Spoken instructions and larger buttons</span></li>
+      </ul>
+    </div>
+
+    <div class="page-pad subhead">
+      <h3>How it could sustain itself</h3>
+      <!-- DRAFT -->
+      <p>An early model from 2025: free starter stories, a $5 to $10 monthly subscription, and licenses for clinics and schools. Since then, original stories have replaced licensed ones, and speech recognition has moved to later.</p>
+    </div>
+    <div class="page-pad media-one space-sm">
+      <figure class="zoom" style="--rw: 1616; --rh: 945">
+        <img src="assets/img/Buisness%20model%20canvas.jpg" width="1616" height="945" alt="Business model canvas: key partners, activities and resources, value for children and parents, relationships, channels, customers, costs and revenue." loading="lazy" />
+        <figcaption>Business model canvas, 2025</figcaption>
+      </figure>
+    </div>
+    </div><!-- end of the research band -->
+
+    <!-- ============ 6. DESIGN PROCESS ============ -->
+    <header class="page-pad part part-split" id="process">
+      <div class="part-title">
+        <p class="part-n">Design process</p>
+        <h2>From a sitemap to wireframes.</h2>
+      </div>
+      <div class="part-text">
+        <!-- DRAFT -->
+        <p>Before any color or art, I mapped the app’s structure so every feature had a place, then worked out the key screens and how a parent and child move between them.</p>
+      </div>
+    </header>
+    <div class="page-pad media-one space">
+      <figure class="zoom" style="--rw: 3000; --rh: 2107">
+        <img src="assets/img/boards/sitemap.jpg" width="3000" height="2107" alt="Sitemap: onboarding and sign up, child profile setup, then story library, exercises, progress and profile." loading="lazy" />
+        <figcaption>Sitemap</figcaption>
+      </figure>
+    </div>
+    <div class="page-pad media-one space-sm">
+      <figure class="zoom native" style="--rw: 1159; --rh: 641; --native: 1159px">
+        <img src="assets/img/wireframes.png" width="1159" height="641" alt="Mid-fidelity wireframes: onboarding, setup, home, story pages, games and progress." loading="lazy" />
+        <figcaption>Mid-fidelity wireframes for user testing.</figcaption>
+      </figure>
+    </div>
+
+    <!-- ============ 7. USER TESTING: who, goals, method, headline results ============ -->
+    <header class="page-pad part part-split" id="testing">
+      <div class="part-title">
+        <p class="part-n">User testing</p>
+        <h2>Six people tested the wireframes with me.</h2>
+      </div>
+      <div class="part-text">
+        <!-- DRAFT -->
+        <p>Through concept and feature testing, feature ranking and co-design, I checked onboarding, story selection, exercises and progress feedback for gaps and confusion. All six are adults; children haven’t tested Echo yet.</p>
+      </div>
+    </header>
+
+    <!-- Names and titles as written on your live Echo page. Check you have permission to name each person. -->
+    <ul class="page-pad testers">
+      <li><span class="initials" aria-hidden="true">YD</span><div><p class="field">Speech pathology</p><h3>Dr. Yao Du</h3><p>Clinical Assistant Professor in Speech-Language Pathology</p></div></li>
+      <li><span class="initials" aria-hidden="true">YL</span><div><p class="field">AI and child communication</p><h3>Dr. Yilan Liu</h3><p>Associate Professor at USC with a focus on AI and child communication disorders</p></div></li>
+      <li><span class="initials" aria-hidden="true">MD</span><div><p class="field">Reading intervention</p><h3>Mina Danish</h3><p>Interventionist, Orton-Gillingham Certified</p></div></li>
+      <li><span class="initials" aria-hidden="true">NA</span><div><p class="field">Education</p><h3>Namrah Ali</h3><p>Deputy Head at The Next Generation School, 22+ years in education</p></div></li>
+      <li><span class="initials" aria-hidden="true">AK</span><div><p class="field">Ed-tech</p><h3>Ali Khan</h3><p>Product Marketing Manager in Ed-Tech</p></div></li>
+      <li><span class="initials" aria-hidden="true">AS</span><div><p class="field">Psychology</p><h3>Azka Sattar</h3><p> A psychology graduate from USC</p></div></li>
+    </ul>
+
+    <!-- The two results and their wording are from your live Echo page. -->
+    <div class="page-pad stats">
+      <p><strong>100%</strong><span>of participants reported confusion around progress tracking, showing a need for clearer and more meaningful feedback.</span><small>6 of 6 people</small></p>
+      <p><strong>66%</strong><span>of participants wanted more types of games to reinforce phonics and comprehension.</span><small>4 of 6 people</small></p>
+    </div>
+
+    <!-- FEATURE RANKING: the paragraph and the six cards are your words from your live page. -->
+    <div class="page-pad subhead">
+      <h3>Feature ranking</h3>
+      <p>I conducted feature ranking to validate which features would deliver the most value to users and inform prioritization decisions for the product roadmap. This method helped bridge the gap between my design assumptions and actual user needs, revealing that progress tracking and feedback systems were critical priorities for parents and experts in the field.</p>
+    </div>
+    <ul class="page-pad features">
+      <li class="modes"><h4>Story Modes</h4><p>Children can explore Stan’s adventure in 2D on their screen or step into the story in 3D AR.</p></li>
+      <li class="repeat"><h4>Repetition</h4><p>Children repeat sounds after characters in the story to practice and reinforce them.</p></li>
+      <li class="length"><h4>Story Length</h4><p>Stories range from 5 to 10 minutes long.</p></li>
+      <li class="progress"><h4>Progress tracking for parents</h4><p>Parents receive real-time data on their child’s progress, including mastered sounds and improvement trends.</p></li>
+      <li class="vocab"><h4>Vocabulary &amp; Comprehension</h4><p>Children answer comprehension questions and learn new words while going through the story.</p></li>
+      <li class="variety"><h4>Variety of Sounds</h4><p>Children can practice a variety of sounds like /r/ /s/ /sh/ through different words and story activities.</p></li>
+    </ul>
+    <!-- Your original ranking boards, in two columns like your current page. -->
+    <div class="page-pad media-two rankboards">
+      <figure class="zoom">
+        <img src="assets/img/boards/ranking-1.jpg" width="2600" height="2673" alt="Ranking boards for Namrah Ali, Mina Danish, Ali Khan and Azka Sattar, with each feature placed under love, like, dislike or a frowning face." loading="lazy" />
+        <figcaption>Namrah Ali, Mina Danish, Ali Khan and Azka Sattar</figcaption>
+      </figure>
+      <figure class="zoom">
+        <img src="assets/img/boards/ranking-2.jpg" width="2600" height="1650" alt="Ranking boards for Dr. Yao Du and Dr. Yilan Liu." loading="lazy" />
+        <figcaption>Dr. Yao Du and Dr. Yilan Liu</figcaption>
+      </figure>
+    </div>
+    <!-- KEY LEARNINGS: your words from your live page. -->
+    <div class="page-pad subhead">
+      <h3>Key learnings</h3>
+    </div>
+    <div class="page-pad learnings">
+      <section>
+        <span class="n">01</span>
+        <h4>Gratification Drives Engagement</h4>
+        <p>Participants emphasized the need for rewards, badges, and recognition.</p>
+        <p>Children learn best when they feel celebrated&mdash;visible progress and rewards act as motivators.</p>
+        <p class="so"><strong>Design implication:</strong> A rewards page that visually marks progress and builds motivation.</p>
+      </section>
+      <section>
+        <span class="n">02</span>
+        <h4>Control Matters</h4>
+        <p>Participants wanted manual control to flip back and forth between pages in the story flow instead of it being automatic.</p>
+        <p>Homepage layout also felt cluttered and should be updated to feel more intuitive for children.</p>
+        <p class="so"><strong>Design implication:</strong> Integrate clear back or next buttons.</p>
+      </section>
+      <section>
+        <span class="n">03</span>
+        <h4>Clarity Over Numbers</h4>
+        <p>Participants found the percentage scores unclear and unhelpful. They didn’t know what 5% or 10% represented.</p>
+        <p class="so"><strong>Design implication:</strong> Replace % with clear progress indicators such as &ldquo;7/10 sounds mastered&rdquo; or &ldquo;3 new words learned today,&rdquo; plus badges or stars for achievements.</p>
+      </section>
+    </div>
+
+    <!-- HOME PAGE EXPLORATIONS. DRAFT: check the wording, and whether these came after testing. -->
+    <div class="page-pad subhead">
+      <h3>Exploring the home page</h3>
+      <p>Testers found the home page cluttered. These are three other layouts I explored for it.</p>
+    </div>
+    <div class="page-pad">
+      <div class="phones">
+        <figure>
+          <img src="assets/img/explore/home-discovery-cards.jpg" width="393" height="852" alt="Home page with a search bar, a story picked for Isla, recommendations and browse tiles." loading="lazy" />
+          <h3>Discovery cards</h3>
+          <p>A search bar, one story picked for the child, and tiles to browse by sound or theme.</p>
+        </figure>
+        <figure>
+          <img src="assets/img/explore/home-library-shelves.jpg" width="393" height="852" alt="Home page built around collections, with a story ready to read and a reading-week tracker." loading="lazy" />
+          <h3>Library shelves</h3>
+          <p>Collections first, with a tracker for the child’s reading week.</p>
+        </figure>
+        <figure>
+          <img src="assets/img/explore/home-editorial-story.jpg" width="393" height="852" alt="Home page with one large recommended story and a Read Now button." loading="lazy" />
+          <h3>Editorial story</h3>
+          <p>One recommended story fills the screen, with more to explore below.</p>
+        </figure>
+      </div>
+      <p class="note center">The book covers in these explorations come from the books used for testing.</p>
+    </div>
+
+    <!-- ============ 8. BRAND ============ -->
+    <header class="page-pad part part-split" id="brand">
+      <div class="part-title">
+        <p class="part-n">Brand</p>
+        <h2>Warm and playful for children, credible for parents.</h2>
+      </div>
+      <div class="part-text">
+        <!-- DRAFT -->
+        <p>I placed Echo where education meets play: accessible, evidence-based and built around the family.</p>
+      </div>
+    </header>
+    <div class="band">
+    <div class="page-pad subhead">
+      <h3>Brand positioning</h3>
+      <!-- DRAFT -->
+      <p>Four maps of ten apps, to decide where Echo should sit in logo, type, color and imagery.</p>
+    </div>
+    <div class="page-pad media-two space-sm">
+      <figure class="zoom" style="--rw: 1060; --rh: 860">
+        <img src="assets/img/clean/map-logo.jpg" width="1060" height="860" alt="Positioning map for logo, placing ten apps on two axes, with where Echo aims to sit marked." loading="lazy" />
+        <figcaption>Logo: where Echo aims to sit, playful and modern</figcaption>
+      </figure>
+      <figure class="zoom" style="--rw: 1060; --rh: 860">
+        <img src="assets/img/clean/map-typography.jpg" width="1060" height="860" alt="Positioning map for typography, placing ten apps on two axes, with where Echo aims to sit marked." loading="lazy" />
+        <figcaption>Typography: Echo aims for a thin sans-serif</figcaption>
+      </figure>
+    </div>
+    <div class="page-pad media-two">
+      <figure class="zoom" style="--rw: 1060; --rh: 860">
+        <img src="assets/img/clean/map-colors.jpg" width="1060" height="860" alt="Positioning map for color, placing ten apps on two axes, with where Echo aims to sit marked." loading="lazy" />
+        <figcaption>Color: Echo aims for light and saturated</figcaption>
+      </figure>
+      <figure class="zoom" style="--rw: 1060; --rh: 860">
+        <img src="assets/img/clean/map-imagery.jpg" width="1060" height="860" alt="Positioning map for imagery, placing ten apps on two axes, with where Echo aims to sit marked." loading="lazy" />
+        <figcaption>Imagery: Echo aims for playful</figcaption>
+      </figure>
+    </div>
+    </div><!-- end of the positioning band -->
+
+    <div class="page-pad subhead">
+      <h3>Visual directions</h3>
+      <!-- DRAFT -->
+      <p>Three directions for how Echo could look and feel. The first, bright and clear with Roboto and Questrial, became the final design.</p>
+    </div>
+    <!-- THREE DIRECTIONS, same size, the chosen one first. The photos on the right of the first board (the book cover and
+         classrooms with other children) are cropped out; the whole board is assets/img/boards/stylescape-1-full.jpg. -->
+    <div class="page-pad media-three space-sm directions">
+      <figure class="zoom" style="--rw: 2800; --rh: 1205">
+        <img src="assets/img/boards/stylescape-1-wide.jpg" width="2800" height="1205" alt="The chosen direction: the parrot app icon, Roboto and Questrial, seven bright colors, icons and buttons." loading="lazy" />
+        <figcaption><span class="tag mvp">Chosen</span> Bright primary colors, Roboto and Questrial</figcaption>
+      </figure>
+      <figure class="zoom" style="--rw: 2800; --rh: 1205">
+        <img src="assets/img/boards/stylescape-2.jpg" width="2800" height="1205" alt="A pastel direction: a playful Ekko logo, Nunito and Baloo Da 2, soft colors and illustrated screens." loading="lazy" />
+        <figcaption>Soft pastels, Nunito and Baloo Da 2</figcaption>
+      </figure>
+      <figure class="zoom" style="--rw: 2800; --rh: 1205">
+        <img src="assets/img/boards/stylescape-3.jpg" width="2800" height="1205" alt="A coral direction: an ekko wordmark, Lexend, bright colors and hand-drawn line illustrations." loading="lazy" />
+        <figcaption>Coral and Lexend, with hand-drawn line illustrations</figcaption>
+      </figure>
+    </div>
+
+    <!-- ============ FINAL VISUAL DESIGN: the app's wordmark, color, type and components ============ -->
+    <div class="page-pad subhead" id="design">
+      <h3>Final visual design</h3>
+      <!-- DRAFT -->
+      <p>The color, type and components of the app, as designed in Figma.</p>
+    </div>
+    <div class="page-pad design">
+      <!-- APP ICON: your appicon.png, shown large and at two smaller sizes. -->
+      <section class="panel app-icon">
+        <p class="label">App icon</p>
+        <div class="icons-row">
+          <img class="i-lg" src="assets/img/design/app-icon.png" width="1000" height="979" alt="The Echo app icon: a parrot in green, yellow and blues on a navy square." />
+          <img class="i-md" src="assets/img/design/app-icon.png" width="1000" height="979" alt="" />
+          <img class="i-sm" src="assets/img/design/app-icon.png" width="1000" height="979" alt="" />
+        </div>
+      </section>
+      <!-- WORDMARK: as on your welcome screen. -->
+      <section class="panel mark">
+        <p class="label">Wordmark</p>
+        <div class="wordmark roboto"><b>Echo</b><span>Speech practice, reimagined.</span></div>
+      </section>
+      <section class="panel colors">
+        <p class="label">Color</p>
+        <ul class="bars">
+          <li class="d" style="background:#FFC300"><b>Yellow</b><span>#FFC300</span></li>
+          <li class="d" style="background:#FF4B4C"><b>Red</b><span>#FF4B4C</span></li>
+          <li class="d" style="background:#7BC70B"><b>Green</b><span>#7BC70B</span></li>
+          <li class="d" style="background:#1CB0F6"><b>Blue</b><span>#1CB0F6</span></li>
+          <li class="l" style="background:#261E57"><b>Indigo</b><span>#261E57</span></li>
+          <li class="l" style="background:#111828"><b>Navy</b><span>#111828</span></li>
+          <li class="d" style="background:#FFFFFF"><b>White</b><span>#FFFFFF</span></li>
+        </ul>
+      </section>
+      <section class="panel type-panel">
+        <p class="label">Type</p>
+        <div class="faces">
+          <div class="questrial">
+            <p class="big">Aa</p>
+            <p class="face">Questrial</p>
+            <p class="use">Stories</p>
+            <p class="sample">Ruby is building a rocket out of a big cardboard box.</p>
+            <p class="glyphs">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br />abcdefghijklmnopqrstuvwxyz<br />0123456789</p>
+          </div>
+          <div class="roboto">
+            <p class="big">Aa</p>
+            <p class="face">Roboto</p>
+            <p class="use">Interface</p>
+            <p class="sample"><span class="w700">Welcome back Isla!</span><br /><span class="w500">Pick your next adventure</span><br /><span class="w400">/r/ Sounds &bull; 10 minutes</span></p>
+            <p class="glyphs">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br />abcdefghijklmnopqrstuvwxyz<br />0123456789</p>
+          </div>
+        </div>
+      </section>
+      <section class="panel buttons roboto">
+        <p class="label">Buttons</p>
+        <div class="on-navy">
+          <span class="ui-btn primary">CREATE ACCOUNT</span>
+          <span class="ui-btn light">LOG IN</span>
+          <span class="ui-btn square">Read Now</span>
+          <span class="ui-btn soft">Explore more!</span>
+        </div>
+        <div class="on-white">
+          <span class="ui-btn indigo">Continue</span>
+          <span class="ui-btn indigo">Take the quiz</span>
+        </div>
+      </section>
+      <section class="panel controls roboto">
+        <p class="label">Controls</p>
+        <div class="chips"><span>Sounds</span><span>Themes</span><span class="on">Unlocked Only</span></div>
+        <ul class="rowset">
+          <li>Auto-lock new sounds<i class="toggle on" aria-label="On"></i></li>
+          <li>Allow free explore<i class="toggle" aria-label="Off"></i></li>
+          <li>/sh/<i class="check on" aria-label="Checked"></i></li>
+          <li>/r/<i class="check" aria-label="Not checked"></i></li>
+        </ul>
+        <div class="levels"><span><b>Strong</b>/s/ /l/</span><span><b>Emerging</b>/sh/ /sl/</span><span><b>Needs practice</b>/r/</span></div>
+      </section>
+      <section class="panel nav-panel">
+        <p class="label">Navigation</p>
+        <img src="assets/img/design/nav.jpg" width="1100" height="164" alt="The tab bar: Library, Games, Rewards, Progress and Profile." loading="lazy" />
+      </section>
+      <section class="panel badge-panel">
+        <p class="label">Badges</p>
+        <ul class="badges">
+          <li><img src="assets/img/design/badge-s.png" width="550" height="600" alt="Story badge, S." loading="lazy" /></li>
+          <li><img src="assets/img/design/badge-r.png" width="550" height="600" alt="Letter badge, R." loading="lazy" /></li>
+          <li><img src="assets/img/design/badge-sound.png" width="549" height="600" alt="Sound badge." loading="lazy" /></li>
+          <li><img src="assets/img/design/badge-5.png" width="550" height="600" alt="Five day streak." loading="lazy" /></li>
+          <li><img src="assets/img/design/badge-10.png" width="549" height="600" alt="Ten day streak." loading="lazy" /></li>
+          <li><img src="assets/img/design/badge-15.png" width="549" height="600" alt="Fifteen day streak." loading="lazy" /></li>
+        </ul>
+      </section>
+      <section class="panel games roboto">
+        <p class="label">Games</p>
+        <ul>
+          <li><img src="assets/img/design/game-tap.png" width="599" height="600" alt="Tap the Sound game tile." loading="lazy" /><div><b>Tap the Sound</b><span>Listen and tap the correct sound</span></div></li>
+          <li><img src="assets/img/design/game-find.png" width="599" height="600" alt="Find the Sound game tile." loading="lazy" /><div><b>Find the Sound</b><span>Hear a sound and pick the matching picture</span></div></li>
+          <li><img src="assets/img/design/game-build.png" width="600" height="600" alt="Build the Word game tile." loading="lazy" /><div><b>Build the Word</b><span>Drag sound tiles to make a word</span></div></li>
+        </ul>
+      </section>
+      <section class="panel screens-panel">
+        <p class="label">Screens</p>
+        <!-- v5.29: the six app screens from Alinah's echoechopics folder, replacing the four older ones. One row on wide screens. v5.30: Meeting the friends second to last, Learning controls last. -->
+        <div class="quad six">
+          <figure><img src="assets/img/screens/home.jpg" width="1179" height="2556" alt="Home: Welcome back Isla, The Lost Star with a Read Now button, and more stories below." loading="lazy" /><figcaption>Home</figcaption></figure>
+          <figure><img src="assets/img/screens/games.jpg" width="393" height="852" alt="Games: Tap the Sound, Find the Sound and Build the Word." loading="lazy" /><figcaption>Games</figcaption></figure>
+          <figure><img src="assets/img/screens/rewards.jpg" width="393" height="852" alt="Badges: earned shields for a first S story, a 5 day streak, repeating a sound and R letters, with 10 and 15 day streaks still locked." loading="lazy" /><figcaption>Rewards</figcaption></figure>
+          <figure><img src="assets/img/screens/progress.jpg" width="393" height="852" alt="Isla's progress for parents: 1 of 10 /s/ sound practices, and sound skills sorted into strong, emerging and needs practice." loading="lazy" /><figcaption>Progress for parents</figcaption></figure>
+          <figure><img src="assets/img/screens/youre-set.jpg" width="393" height="852" alt="Meet your friends: Sam, Ruby, Zara and Max, with a Finish Setup button." loading="lazy" /><figcaption>Meeting the friends</figcaption></figure>
+          <figure><img src="assets/img/screens/settings.jpg" width="393" height="852" alt="Learning controls: free explore, auto-lock new sounds, and toggles for the unlocked sounds." loading="lazy" /><figcaption>Learning controls</figcaption></figure>
+        </div>
+      </section>
+    </div>
+
+    <!-- ============ 9. CHARACTERS AND STORIES ============ -->
+    <header class="page-pad part part-split" id="stories">
+      <div class="part-title">
+        <p class="part-n">Characters and stories</p>
+        <h2>Five original stories, each built around one sound.</h2>
+      </div>
+      <div class="part-text">
+        <!-- DRAFT -->
+        <p>I wrote the stories and the friends in them: 57 pages for ages 3 to 8, with 29 Echo moments where the child speaks.</p>
+      </div>
+    </header>
+    <!-- CHARACTER CARDS. Shortened from your character profiles (DRAFT: check the wording). "Helps the child" comes from each Story role.
+         The sound chips are the sounds each profile names; Sam's (/s/ /st/ /sh/) are yours. -->
+    <ul class="page-pad cast-cards" id="characters">
+      <li class="sam">
+        <div class="pic"><img src="assets/img/characters/sam.png" width="185" height="521" alt="Sam, full length." loading="lazy" /></div>
+        <h3>Sam<span class="role">The Steady One</span></h3>
+        <p class="sound-chips"><span>/s/</span><span>/st/</span><span>/sh/</span></p>
+        <p class="trait">Calm, patient and quietly confident.</p>
+        <dl>
+          <div><dt>Helps the child</dt><dd>Feel okay about getting a word wrong and trying again.</dd></div>
+          <div><dt>Carries</dt><dd>No prop. Stillness is the trait.</dd></div>
+          <div><dt>Best for</dt><dd>Gentle stories with a reassuring tone.</dd></div>
+        </dl>
+      </li>
+      <li class="alex">
+        <div class="pic"><img src="assets/img/characters/alex.png" width="204" height="490" alt="Ruby, full length." loading="lazy" /></div>
+        <h3>Ruby<span class="role">The Investigator</span></h3>
+        <p class="sound-chips"><span>/r/</span><span>/s/</span><span>/sh/</span></p>
+        <p class="trait">Curious and observant, serious until something clicks.</p>
+        <dl>
+          <div><dt>Helps the child</dt><dd>Slow down and listen closely to careful sounds.</dd></div>
+          <div><dt>Carries</dt><dd>A magnifying glass that finds the target word.</dd></div>
+          <div><dt>Best for</dt><dd>Search-and-find and spot-the-difference stories.</dd></div>
+        </dl>
+      </li>
+      <li class="zara">
+        <div class="pic"><img src="assets/img/characters/zara.png" width="150" height="459" alt="Zara, full length." loading="lazy" /></div>
+        <h3>Zara<span class="role">The Collector</span></h3>
+        <p class="sound-chips"><span>/z/</span><span>/f/</span><span>/l/</span><span>Longer words</span></p>
+        <p class="trait">Confident, a bit of a leader, likes explaining.</p>
+        <dl>
+          <div><dt>Helps the child</dt><dd>Take time with longer words and tricky sounds.</dd></div>
+          <div><dt>Carries</dt><dd>A patch-covered backpack for collected sounds.</dd></div>
+          <div><dt>Best for</dt><dd>Collecting badges and teaching a friend.</dd></div>
+        </dl>
+      </li>
+      <li class="max">
+        <div class="pic"><img src="assets/img/characters/max.png" width="238" height="526" alt="Max, full length." loading="lazy" /></div>
+        <h3>Max<span class="role">The Drummer</span></h3>
+        <p class="sound-chips"><span>/p/</span><span>/b/</span><span>/t/</span><span>/d/</span></p>
+        <p class="trait">Playful, full of energy, loves rhythm.</p>
+        <dl>
+          <div><dt>Helps the child</dt><dd>Practice quick sounds to a beat.</dd></div>
+          <div><dt>Carries</dt><dd>A drum to tap sounds out in time.</dd></div>
+          <div><dt>Best for</dt><dd>Rhythm games and repetition.</dd></div>
+        </dl>
+      </li>
+    </ul>
+
+    <div class="page-pad subhead">
+      <h3>The stories <span class="tag mvp">All five are in the MVP</span></h3>
+      <!-- DRAFT -->
+      <p>Each story follows one friend and targets one sound, from /p/ for the youngest to /st/ for ages 5 to 7. I sketched the characters and scenes myself, then used Flora Fauna AI to bring my sketches to life.</p>
+    </div>
+    <ul class="page-pad shelf space-sm">
+      <li><img src="assets/img/stories/pat-the-puppy.jpg" width="481" height="481" alt="Zara bends to greet Pat the puppy in a sunny kitchen." loading="lazy" /><p class="meta-line"><b>/p/</b> Ages 3–4</p><h3>Pat the Puppy</h3><p>Zara’s puppy, Pat, gets into a pie.</p><p class="count">With Zara · 6 Echo moments</p></li>
+      <li><img src="assets/img/stories/fish-and-fox.jpg" width="423" height="423" alt="Max jumps a fence holding a fishbowl while a fox follows." loading="lazy" /><p class="meta-line"><b>/f/</b> Ages 3½–4</p><h3>The Fish and the Fox</h3><p>Max keeps a fish safe from a hungry fox.</p><p class="count">With Max · 6 Echo moments</p></li>
+      <li><img src="assets/img/stories/the-shell.jpg" width="502" height="502" alt="Ruby looks at a shell on a beach at sunset." loading="lazy" /><p class="meta-line"><b>/sh/</b> Ages 4–5</p><h3>The Shell</h3><p>Ruby finds a shell that says “shhh”.</p><p class="count">With Ruby · 6 Echo moments</p></li>
+      <li><img src="assets/img/stories/ruby-and-the-rocket.jpg" width="1024" height="1024" alt="Ruby flies a cardboard rocket beside a smiling star." loading="lazy" /><p class="meta-line"><b>/r/</b> Ages 5–6</p><h3>The Lost Star</h3><p>A cardboard rocket takes Ruby to help a lost star get home.</p><p class="count">With Ruby · 5 Echo moments</p></li>
+      <li><img src="assets/img/stories/the-stone.jpg" width="514" height="514" alt="A boy chases a small stone that keeps hopping across a stone step." loading="lazy" /><p class="meta-line"><b>/st/</b> Ages 5–7</p><h3>The Stone That Will Not Stay Still</h3><p>A small stone keeps hopping away.</p><p class="count">6 Echo moments</p></li>
+    </ul>
+
+    <div class="page-pad subhead">
+      <h3>One Echo moment, asked four ways</h3>
+      <!-- DRAFT -->
+      <p>Every Echo moment in the stories is written four ways. This one is from The Shell, where the target word is “shiny”.</p>
+    </div>
+    <ul class="page-pad asks">
+      <li><span>Say it</span><p>“Say: shiny!”</p></li>
+      <li><span>Ask</span><p>“Can you say ‘shiny’?”</p></li>
+      <li><span>React</span><p>“It’s so shiny! Say ‘shiny’!”</p></li>
+      <li><span>Wonder</span><p>“What’s the shell like? Say ‘shiny’!”</p></li>
+    </ul>
+
+    <!-- ============ 10. THE PROTOTYPE: one video (the button at the top jumps here) ============ -->
+    <header class="page-pad part part-split" id="final">
+      <div class="part-title">
+        <p class="part-n">Final design <span class="tag">Figma prototype</span></p>
+        <h2>The prototype today.</h2>
+      </div>
+      <div class="part-text">
+        <!-- DRAFT -->
+        <p>A walkthrough of the current prototype, from choosing a sound to finishing a story.</p>
+      </div>
+    </header>
+    <!-- v5.28: Alinah's prototype recording (echoprototype.mp4), with the gray Figma background and connector lines
+         painted black so only the phone shows on the black page. The black opening second is trimmed. Silent, loops,
+         plays by itself while on screen, and a click pauses it (data-pp). -->
+    <div class="page-pad media-one space">
+      <figure style="--rw: 774; --rh: 1418">
+        <video data-loop src="assets/video/echo-prototype.mp4" width="774" height="1418" muted loop playsinline controls preload="auto" aria-label="Walkthrough of the Echo prototype: the welcome screen, setting up a child's profile, the story library, reading The Lost Star, the games, and the parent's progress screen."></video>
+        <figcaption>App walkthrough</figcaption>
+      </figure>
+    </div>
+
+    <!-- ============ 11. WHERE ECHO IS NOW: the timeline, what's done, what's in the MVP, what's later ============ -->
+    <header class="page-pad part part-split" id="next">
+      <div class="part-title">
+        <p class="part-n">Where Echo is now</p>
+        <h2>Now building the app, to test with schools in Pakistan.</h2>
+      </div>
+      <div class="part-text">
+        <!-- DRAFT -->
+        <p>The university project ended with a tested prototype. Now I’m turning it into a working first version.</p>
+      </div>
+    </header>
+
+    <!-- DRAFT -->
+    <div class="page-pad">
+      <ol class="journey">
+        <li>
+          <p class="k">Aug – Dec 2025</p>
+          <h3>University project</h3>
+          <p>Research, testing and a prototype. CD Studio: Digital Product UX.</p>
+        </li>
+        <li>
+          <p class="k">2026</p>
+          <h3>Original stories</h3>
+          <p>My own stories replace the book used for testing.</p>
+        </li>
+        <li>
+          <p class="k">Now</p>
+          <h3>Building the MVP</h3>
+          <p>A first working version for parents and children. I'm working with illustrators and speech specialists so the stories are accurate for therapy and appealing to children.</p>
+        </li>
+        <li class="next">
+          <p class="k">Next</p>
+          <h3>Testing in Pakistan</h3>
+          <p>School testing first, then a link to speech therapists.</p>
+        </li>
+      </ol>
+    </div>
+
+    <!-- DRAFT. From your MVP brief. Check each line against what you're really building. -->
+    <div class="page-pad status two">
+      <section class="now">
+        <p><span class="tag mvp">In the MVP</span></p>
+        <h3>Being built now</h3>
+        <ul>
+          <li>A narrated story player, tap to continue</li>
+          <li>Pick a sound, get a matching story</li>
+          <li>Echo moments recorded on the phone</li>
+          <li>Coaching cues and a three-line parent summary</li>
+          <li>Stars and a celebration after each story</li>
+          <li>A child profile and daily streak</li>
+        </ul>
+      </section>
+      <section>
+        <p><span class="tag later">Later</span></p>
+        <h3>After the core works</h3>
+        <ul>
+          <li>A weekly summary in plain words</li>
+          <li>More than one child per family</li>
+          <li>Sound-pair and listening games</li>
+          <li>Automatic speech analysis</li>
+          <li>A therapist portal with shared goals</li>
+        </ul>
+      </section>
+    </div>
+
+    <!-- DRAFT -->
+    <div class="page-pad">
+      <p class="note">The first school test can show whether an adult can run a session and whether children come back. It can’t show that speech improves. Before it, I need consent for voice recording and a plan for teacher-led sessions.</p>
+    </div>
+
+    <!-- ============ 12. REFLECTION ============ -->
+    <!-- THE MOST HUMAN LINE ON THE PAGE IS ONE ONLY YOU CAN WRITE:
+         two or three sentences on why you started Echo. Add them here or under the challenge. -->
+    <header class="page-pad part part-split" id="reflection">
+      <div class="part-title">
+        <p class="part-n">Reflection</p>
+        <h2>Bigger than the app.</h2>
+      </div>
+      <div class="part-text">
+        <!-- Alinah's reflection, with light edits they approved -->
+        <p>Echo pushed me beyond interface design to consider the broader system a product exists in, from the child’s experience to the involvement of parents and therapists. Feedback from speech-language pathologists and educators shaped decisions I couldn’t have made from design alone. Next, I want to bridge the gap between concept and implementation through a working MVP, collaboration with experts, and testing with real children and families.</p>
+      </div>
+    </header>
+
+
+  </main>
+
+  <script src="echo.js"></script>
+  <script>
+    /* Your name goes back to the home page at the spot you left it.
+       If you came from the home page, it steps back in history (the browser keeps your place);
+       otherwise it opens the home page and it scrolls to where you last were. */
+    (function () {
+      var a = document.querySelector('.header-section .brand a, .brand-solo');
+      if (!a) return;
+      a.addEventListener('click', function (e) {
+        try {
+          var ref = new URL(document.referrer);
+          var home = new URL(a.href, location.href);
+          var norm = function (p) { return p.replace(/index\.html$/, ''); };
+          if (ref.origin === location.origin && norm(ref.pathname) === norm(home.pathname) && history.length > 1) {
+            e.preventDefault();
+            history.back();
+          }
+        } catch (err) {}
+      });
+    })();
+  </script>
+  <script src="../site/back-to-top.js"></script>
+</body>
+</html>

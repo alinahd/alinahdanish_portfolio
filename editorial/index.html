@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Editorial Illustrations — Alinah Danish</title>
+  <meta name="description" content="Two illustrations written in code for “How Everything Became Gambling,” Max Read’s essay in The New York Times Magazine. Student work by Alinah Danish." />
+  <meta property="og:title" content="Editorial Illustrations — Alinah Danish" />
+  <meta property="og:description" content="The Hope-O-Matic and the Dating-App Casino, two illustrations written in code." />
+  <meta property="og:image" content="assets/img/hope-o-matic-21s.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300..700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="editorial.css" />
+</head>
+<body>
+
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- HEADER: your name (back to the home page) on the left, About on the right. -->
+  <div class="menu-overlay" id="menuOverlay"></div>
+  <header class="header-section">
+    <div class="brand"><a href="../index.html">Alinah Danish</a></div>
+    <nav class="nav-group" aria-label="Main">
+      <a href="../about.html">About</a>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <!-- TITLE AND INTRODUCTION: first on the page, above the Dating-App Casino -->
+    <section class="page-pad opening" id="intro">
+      <div class="op-row">
+        <div class="op-name">
+          <h1>Editorial Illustrations</h1>
+          <p class="op-credit">Made for Next Level Code, a creative coding class at Parsons.</p>
+        </div>
+        <dl class="op-info">
+          <div><dt>Discipline</dt><dd>Creative coding, illustration</dd></div>
+          <div><dt>Role</dt><dd>Concept, illustration, interaction, code</dd></div>
+          <div><dt>Timeline</dt><dd>Fall 2026</dd></div>
+          <div><dt>Built with</dt><dd>p5.js, Claude Code</dd></div>
+        </dl>
+        <div class="op-desc">
+          <p>A class project for Next Level Code: reimagine the illustrations for a published article as interactive, animated visuals, using creative coding and Claude Code. I chose <a href="https://www.nytimes.com/2026/10/04/magazine/gambling-prediction-markets-statistics.html" target="_blank" rel="noopener">“How Everything Became Gambling,”</a> Max Read’s essay in The New York Times Magazine, and made two illustrations for it. One sits inside the story and plays by itself. The other is a lead image you can play&nbsp;with.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- THE DATING-APP CASINO, LIVE: narrower edges than the rest of the page. It plays by itself and fits on one screen. -->
+    <section class="top-pad banner">
+      <iframe class="wide-live" data-live src="assets/live/dating-casino-neon/index.html" allow="autoplay" title="The Dating-App Casino, a live animated illustration. A roulette wheel sits beside a grid of twelve dating profiles. A chip is bet on one profile, the ball picks another or the same one, and the table shows the result."></iframe>
+    </section>
+
+    <!-- THE ARTICLE -->
+    <section class="page-pad block statement">
+      <h2>The Article</h2>
+      <div class="statement-text">
+        <p>Max Read argues that gambling is no longer just an industry. Betting money now pays for sports, podcasts and streamers, and its logic has spread into work, health, politics and&nbsp;love.</p>
+        <p>Everything becomes a question of odds, and each of us is left to manage our own risk all day. Read finds that&nbsp;exhausting.</p>
+      </div>
+    </section>
+
+    <!-- CONCEPT -->
+    <section class="page-pad block statement">
+      <h2>Nothing Wagered but Time</h2>
+      <div class="statement-text">
+        <p>I took the essay at its word and built the machines it describes. The Dating-App Casino comes from a single phrase in the essay and turns swiping into roulette. The Hope-O-Matic prints the small hopes of an ordinary day as betting&nbsp;slips.</p>
+        <p>Neither one takes money. All the odds are invented, and each piece says it’s a simulation. What you spend is&nbsp;time.</p>
+        <p>Both are coded in p5.js.</p>
+      </div>
+    </section>
+
+    <!-- THE DATING-APP CASINO: text on the left, close-ups on the right -->
+    <section class="page-pad block" id="pieces">
+      <div class="feature">
+        <div class="caption">
+          <h2><span class="n">Inline illustration</span>The Dating-App Casino</h2>
+          <p>A roulette table seen from above, where the numbers are dating profiles. A chip goes down on one person, the wheel spins, and the ball picks someone. It’s a 1-in-12&nbsp;shot.</p>
+          <p>Half the rounds end with the house taking your chips. The wins aren’t much better: “They replied. Eventually.” or “Great date. Then&nbsp;ghosted.”</p>
+          <p>In my version of the article, it sits just before the line that names&nbsp;it.</p>
+        </div>
+        <div class="feature-media">
+          <img class="m" src="assets/img/casino-profiles.jpg" width="1620" height="1240" loading="lazy" alt="Twelve illustrated dating profile cards in three rows, each with a name and a caption, like Theo, Plants greater than people, and Eli, 6 foot 0, I’m 5 foot 9. A heart-shaped chip sits on Maya’s card. Below are three buttons: Match, Reply and Ghosted." />
+          <div class="results">
+            <img class="m" src="assets/img/casino-no-match.jpg" width="1086" height="1100" loading="lazy" alt="Theo’s card lifted from the grid and stamped No Match. The caption reads: You bet on Maya. The ball picked Theo. No match, so the house takes your chips." />
+            <img class="m" src="assets/img/casino-ghosted.jpg" width="1086" height="1100" loading="lazy" alt="Eli’s card lifted from the grid and marked as both your bet and the ball’s pick, stamped Ghosted. The caption reads: Great date. Then ghosted." />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- THE HOPE-O-MATIC, LIVE: a tall frame centered on the page and fitting on one screen, with the text on the right.
+         The two stills sit underneath. It starts after a bigger gap than other sections, so the casino close-ups don't run straight into it. -->
+    <section class="page-pad block next-piece">
+      <div class="split flip">
+        <div class="caption">
+          <h2><span class="n">Lead illustration</span>The Hope-O-Matic</h2>
+          <p>A neon ticket machine that bets on small hopes, like “The bus comes on time” at 9/2 or “You sleep eight hours tonight” at 15/1. It prints faster and faster until the paper fills the corridor, then the slip runs out and starts&nbsp;again.</p>
+          <p>The stake is never money. It’s 40 minutes, a winter, your&nbsp;patience.</p>
+          <p class="hint">Click or hold to print bets. <a href="assets/live/small-hopes-neon/index.html" target="_blank" rel="noopener">Open full screen</a></p>
+        </div>
+        <iframe class="live" data-live src="assets/live/small-hopes-neon/index.html" loading="lazy" allow="autoplay" title="The Hope-O-Matic, a live interactive illustration. A neon machine prints bets on everyday hopes. Click or hold to print more."></iframe>
+      </div>
+      <div class="two">
+        <figure>
+          <img class="m" src="assets/img/hope-o-matic-10s.jpg" width="1240" height="1594" loading="lazy" alt="The Hope-O-Matic at nine bets. A strip of white tickets rises out of the machine and curves over at the top of a neon corridor." />
+          <figcaption>10 seconds in</figcaption>
+        </figure>
+        <figure>
+          <img class="m" src="assets/img/hope-o-matic-21s.jpg" width="1240" height="1594" loading="lazy" alt="The Hope-O-Matic at 36 bets. Looping bands of tickets have covered almost the whole corridor, with older paper fading to gray behind the newest strip." />
+          <figcaption>21 seconds in</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- REFLECTION (DRAFT) -->
+    <section class="page-pad block statement">
+      <h2>What I Learned</h2>
+      <div class="statement-text">
+        <p>Writing these illustrations in code changed what I thought an illustration could do. A printed image gets one moment to land, but these had to hold someone’s attention over time, so I was designing how they behave as much as how they look. Of my first four sketches, I took forward the two where the interaction itself could carry the essay’s argument. In the Dating-App Casino, the odds do that work: it’s a 1-in-12 shot, half the rounds end with the house taking your chips, and even the wins (“They replied. Eventually.”) feel like losses. In the Hope-O-Matic, it’s pace, it started to feel like the essay when it started printing faster and faster until the paper took over the space. Because the subject is gambling, tone mattered as much as craft.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="page-pad site-note">
+    <p>Student project for Next Level Code, Fall 2026. Proposed illustrations, not commissioned or published by The New York Times. The published article ran with art by Luca Schenardi.</p>
+  </footer>
+
+  <script src="editorial.js"></script>
+  <script>
+    /* Your name goes back to the home page at the spot you left it.
+       If you came from the home page, it steps back in history (the browser keeps your place);
+       otherwise it opens the home page and it scrolls to where you last were. */
+    (function () {
+      var a = document.querySelector('.header-section .brand a, .brand-solo');
+      if (!a) return;
+      a.addEventListener('click', function (e) {
+        try {
+          var ref = new URL(document.referrer);
+          var home = new URL(a.href, location.href);
+          var norm = function (p) { return p.replace(/index\.html$/, ''); };
+          if (ref.origin === location.origin && norm(ref.pathname) === norm(home.pathname) && history.length > 1) {
+            e.preventDefault();
+            history.back();
+          }
+        } catch (err) {}
+      });
+    })();
+  </script>
+  <script src="../site/back-to-top.js"></script>
+</body>
+</html>

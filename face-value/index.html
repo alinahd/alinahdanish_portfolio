@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Face Value — Alinah Danish</title>
+  <meta name="description" content="Face Value, a web video piece that changes as you move toward the screen: media images of Muslims from far away, family home video up close. Thesis Prototype 1, Parsons. By Alinah Danish." />
+  <meta property="og:title" content="Face Value — Alinah Danish" />
+  <meta property="og:description" content="Far away, you get the media version. Up close, home video." />
+  <!-- ADD (optional): the picture that shows when someone shares the link.
+  <meta property="og:image" content="assets/img/face-value-cover.jpg" />
+  -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300..700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="face-value.css" />
+</head>
+<body>
+
+  <!--
+    HOW TO FILL IN THIS PAGE
+    - Same system as the Still Warm page, so the two read as one portfolio.
+    - Paragraphs marked "YOUR WORDS" are copied word for word from the About text on your Face Value site
+      (alinahd.github.io/Prototype1/facevalue.html).
+    - Paragraphs marked "DRAFT" were written by Claude from your brief and from how your site's code works.
+      Rewrite each one in your own words before you use this page for applications.
+    - Text in [square brackets] still needs you.
+    - THE RESEARCH PAPER: put the PDF in assets/docs and name it research-paper.pdf
+      (or change the link's href to match your file name). It opens in a new tab.
+    - Every gray box is a numbered spot. Search this file for "SPOT 1", "SPOT 2" and so on.
+    - Put pictures in assets/img and videos or screen recordings in assets/video.
+    - To swap a gray box for a picture, replace its <div class="slot">…</div> line with:
+        <img src="assets/img/NAME.jpg" width="1920" height="1080" alt="[What the picture shows]" loading="lazy" />
+      width and height are the picture's real size in pixels.
+    - For a screen recording or clip that plays by itself while it's on screen, use this instead:
+        <video data-loop src="assets/video/NAME.mp4" width="1920" height="1080" muted loop playsinline controls preload="none" aria-label="[What the clip shows]"></video>
+    - Each box's --rw and --rh are its shape (width and height). Set them to match your file.
+    - The accent color is --accent at the top of face-value.css: a soft jade, between turquoise and green.
+    - The section rail on the right is the <nav class="toc"> list just below. If you rename or remove
+      a section, change its line there too. Each link's href matches a section's id.
+  -->
+
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- SECTION RAIL: lines on the right that jump to each part and each process phase.
+       On narrower screens it becomes the "Sections" button at the bottom right. -->
+  <nav class="toc" id="toc" aria-label="Sections of this project">
+    <ol>
+      <li><a href="#intro"><span class="tick"></span><span class="label">Face Value</span></a></li>
+      <li><a href="#idea"><span class="tick"></span><span class="label">The Idea</span></a></li>
+      <li><a href="#how"><span class="tick"></span><span class="label">How It Works</span></a></li>
+      <li><a href="#process"><span class="tick"></span><span class="label">Process</span></a></li>
+      <li class="sub"><a href="#phase-1"><span class="tick"></span><span class="label">Research</span></a></li>
+      <li class="sub"><a href="#phase-2"><span class="tick"></span><span class="label">Pairing the Footage</span></a></li>
+      <li class="sub"><a href="#phase-3"><span class="tick"></span><span class="label">Building for the Web</span></a></li>
+      <li class="sub"><a href="#phase-4"><span class="tick"></span><span class="label">Experimenting with Transitions</span></a></li>
+      <li class="sub"><a href="#phase-5"><span class="tick"></span><span class="label">Testing the First Version</span></a></li>
+      <li class="sub"><a href="#phase-6"><span class="tick"></span><span class="label">The Final Piece</span></a></li>
+      <li><a href="#reflection"><span class="tick"></span><span class="label">Reflection</span></a></li>
+    </ol>
+  </nav>
+  <button class="toc-toggle" id="tocToggle" aria-expanded="false" aria-controls="toc">Sections</button>
+
+  <!-- HEADER: your name (back to the home page) on the left, About on the right. -->
+  <div class="menu-overlay" id="menuOverlay"></div>
+  <header class="header-section">
+    <div class="brand"><a href="../index.html">Alinah Danish</a></div>
+    <nav class="nav-group" aria-label="Main">
+      <a href="../about.html">About</a>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <!-- TOP SECTION: the same layout as the other project pages. Name and credit line, four facts,
+         the description and a jump link to the live piece. -->
+    <section class="page-pad opening" id="intro">
+      <div class="op-row">
+        <div class="op-name">
+          <h1>Face Value</h1>
+          <p class="op-credit">An early experiment, made while shaping my thesis.</p>
+        </div>
+        <dl class="op-info">
+          <div><dt>Discipline</dt><dd>Interactive web experience</dd></div>
+          <div><dt>Role</dt><dd>Solo: concept, research, footage, editing, code</dd></div>
+          <div><dt>Timeline</dt><dd>Fall 2026</dd></div>
+          <div><dt>Built with</dt><dd>HTML, JavaScript, WebGL, MediaPipe face tracking</dd></div>
+        </dl>
+        <div class="op-desc">
+          <p>Face Value is an interactive web piece about how Muslims are represented on screen. From across the room it plays news and film footage of Muslims. Step closer and it gives way to my family’s home videos: gatherings, meals, holidays, ordinary&nbsp;afternoons.</p>
+          <p class="op-jumps"><a href="https://alinahd.github.io/Prototype1/facevalue.html" target="_blank" rel="noopener">Try the live piece <span aria-hidden="true">&nearr;</span></a></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SPOT 1: YOUR FINAL RECORDING. Added by you, sized so it fits on one screen.
+         1. Put the recording in assets/video, for example assets/video/face-value.mp4.
+         2. Delete the <div class="hero slot"> line below and paste in ONE of these:
+
+         If it's silent and should loop by itself (it plays only while it's on screen):
+         <video class="hero" data-loop src="assets/video/face-value.mp4" width="1920" height="1080" muted loop playsinline controls preload="metadata" aria-label="[Describe what happens in the recording]"></video>
+
+         If it has sound, or should only play when someone presses play:
+         <video class="hero" src="assets/video/face-value.mp4" width="1920" height="1080" controls playsinline preload="metadata" aria-label="[Describe what happens in the recording]"></video>
+
+         To show a still before it plays, add poster="assets/img/face-value-poster.jpg" to the tag.
+         The frame is 16:9. For a different shape, change aspect-ratio on .hero in face-value.css.
+         ============================================================ -->
+    <section class="page-pad walkthrough" id="recording">
+      <figure class="hero-fig">
+        <div class="hero slot">Spot 1 · Final recording</div>
+        <figcaption>Recording of Face Value in action</figcaption>
+      </figure>
+    </section>
+
+    <!-- SPOT 2 to SPOT 4: three stills from the piece, from far to close -->
+    <div class="page-pad media-three trio">
+      <figure style="--rw: 16; --rh: 9">
+        <img src="assets/img/facetracking.jpg" width="1505" height="842" alt="The intro screen, with MediaPipe's face landmarks mapped over the viewer's face." loading="lazy" />
+        <figcaption>Finding your face</figcaption>
+      </figure>
+      <figure style="--rw: 16; --rh: 9">
+        <img src="assets/img/overlayeffect.jpg" width="2998" height="1692" alt="The overlay transition, with the media footage and the home video blended together." loading="lazy" />
+        <figcaption>The overlay transition, halfway between the two layers</figcaption>
+      </figure>
+      <figure style="--rw: 16; --rh: 9">
+        <img src="assets/img/about.jpg" width="2994" height="1636" alt="The About panel on the Face Value site, with a link to all sources." loading="lazy" />
+        <figcaption>The about panel</figcaption>
+      </figure>
+    </div>
+
+
+    <!-- ============================================================
+         PART 1: THE IDEA. Three numbered ideas side by side, about the same length so they end level,
+         then one of your lines set large.
+         ============================================================ -->
+    <header class="page-pad part" id="idea">
+      <p class="part-n">The idea</p>
+      <h2>What the screen leaves out.</h2>
+    </header>
+
+    <div class="page-pad ideas">
+      <section class="idea">
+        <h3><span class="n">01</span>A Narrow Set of Stories</h3>
+        <!-- YOUR WORDS -->
+        <p>For a lot of people, almost everything they know about Muslims came from a screen. Those images come from a narrow set of stories: war, terrorism, protest, crisis. Film, television and news have recycled the same few roles for decades: the villain, the faceless crowd, the victim waiting to be saved. Shown this often, with nothing beside them, those scenes stop being about specific people in specific places and turn into a general idea of what a Muslim is.</p>
+      </section>
+      <section class="idea">
+        <h3><span class="n">02</span>The Distance Is a Metaphor</h3>
+        <!-- YOUR WORDS, then a DRAFT from "The piece has two layers" -->
+        <p>Most people take in what they see online quickly, without looking into where an image came from or what it leaves out. Getting past the first version takes effort. The piece has two layers: the media version, from news and film, and positive media made from my family’s home video. Each media clip is paired with a home video that answers it.</p>
+      </section>
+      <section class="idea">
+        <h3><span class="n">03</span>From Pictures of Us</h3>
+        <!-- DRAFT, then YOUR WORDS from "The footage is drawn" -->
+        <p>Face Value continues my UAL essay film Pictures of Us, which set news and film images of Muslims against my family’s Eid home footage from Karachi and London. Here, the viewer’s own movement decides which version they see. The footage is drawn from library and media archives and from my own family’s home video. <a class="inline-link" href="https://alinahd.github.io/Prototype1/sources.html" target="_blank" rel="noopener">View all sources</a></p>
+      </section>
+    </div>
+
+    <!-- YOUR WORDS, set large -->
+    <section class="page-pad pull">
+      <p>Normal life, which almost never gets&nbsp;filmed.</p>
+    </section>
+
+    <!-- ============================================================
+         PART 2: HOW IT WORKS. The finished piece, from far to close.
+         SPOT 5 to SPOT 7: a short screen recording or still for each distance.
+         The text describes what your site's code actually does.
+         ============================================================ -->
+    <header class="page-pad part part-split" id="how">
+      <div class="part-title">
+        <p class="part-n">How it works</p>
+        <h2>Distance decides which version you see.</h2>
+      </div>
+      <div class="part-text">
+        <!-- DRAFT -->
+        <p>The piece uses the webcam and a face-tracking model to estimate how far away the viewer is standing. That distance becomes a mix between two videos: the farther away you are, the more of the media version you see. The closer you come, the more the home video takes over.</p>
+      </div>
+    </header>
+
+    <div class="page-pad cards">
+      <article class="card">
+        <figure style="--rw: 16; --rh: 9">
+          <img src="assets/img/far.jpg" width="1920" height="1080" alt="Face Value seen from far away: the media footage fills the screen." loading="lazy" />
+        </figure>
+        <h3><span class="n">01</span>Far</h3>
+        <!-- DRAFT -->
+        <p>From across the room, the screen plays the media version: news and film footage of Muslims, drawn from library and media archives.</p>
+      </article>
+      <article class="card">
+        <figure style="--rw: 16; --rh: 9">
+          <img src="assets/img/closer.jpg" width="1920" height="1080" alt="Face Value halfway: the media footage blurs as the home video comes through." loading="lazy" />
+        </figure>
+        <h3><span class="n">02</span>Closer</h3>
+        <!-- DRAFT -->
+        <p>As the viewer steps in, the media footage blurs and loses its color, and the home video starts to come through underneath it.</p>
+      </article>
+      <article class="card">
+        <figure style="--rw: 16; --rh: 9">
+          <img src="assets/img/close.png" width="1920" height="1080" alt="Face Value up close: only the home video is left." loading="lazy" />
+        </figure>
+        <h3><span class="n">03</span>Close</h3>
+        <!-- DRAFT, ending in your words -->
+        <p>Up close, only the home video is left: family gatherings, meals, holidays, ordinary afternoons.</p>
+      </article>
+    </div>
+
+    <!-- ============================================================
+         PART 3: PROCESS
+         Three phases. Each one: number and title on the left, a sentence or two on the right
+         (anything longer goes under "Read more"), then its pictures.
+         Rename a phase, or delete a whole <article class="phase"> and its line in the rail at the top.
+         ============================================================ -->
+    <header class="page-pad part part-split" id="process">
+      <div class="part-title">
+        <p class="part-n">Process</p>
+        <h2>From research to a working prototype.</h2>
+      </div>
+      <div class="part-text">
+        <!-- DRAFT -->
+        <p>Face Value is the first prototype of my thesis year. I built it for the web first, with an installation as the longer-term goal, and the research and the footage came before any code.</p>
+      </div>
+    </header>
+
+    <div class="page-pad phases">
+
+      <!-- PHASE 1: the research, with the link to your paper. SPOT 8 and SPOT 9. -->
+      <article class="phase" id="phase-1">
+        <div class="phase-head">
+          <h3><span class="n">01</span>Research</h3>
+          <div class="phase-text">
+            <!-- DRAFT -->
+            <p>Alongside the piece, I wrote an essay for my ARS (Advanced Research Seminar) class on Muslim representation in media, drawing on Edward Said’s Orientalism and on Muslim creators who show other perspectives.</p>
+            <p>I took it further in a research paper. Its argument is that positive representation is not the same as complex representation: what matters is the narrative conditions a character is seen under.</p>
+            <!-- THE RESEARCH PAPER: put the PDF at assets/docs/research-paper.pdf. It opens in a new tab. -->
+            <p><a class="doc-link" href="assets/docs/research-paper.pdf" target="_blank" rel="noopener">Read the research paper (PDF)</a></p>
+          </div>
+        </div>
+        <div class="media-two">
+          <figure style="--rw: 4; --rh: 3">
+            <img src="assets/img/reading-map.png" width="3200" height="2400" alt="Reading map: how the ARS essay, the research paper and its cases, and the footage feed the far, pairing and close parts of Face Value." loading="lazy" />
+            <figcaption>Reading map</figcaption>
+          </figure>
+          <figure style="--rw: 4; --rh: 3">
+            <img src="assets/img/archive.png" width="3200" height="2400" alt="The archive: the sources behind Face Value, grouped into film and television, news and documentary, archives and research, and family home videos." loading="lazy" />
+            <figcaption>The archive</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <!-- PHASE 2: SPOT 10 and SPOT 11 (a media clip and the home video it's paired with), SPOT 12, the media grid, underneath -->
+      <article class="phase" id="phase-2">
+        <div class="phase-head">
+          <h3><span class="n">02</span>Pairing the Footage</h3>
+          <div class="phase-text">
+            <!-- DRAFT -->
+            <p>Production started with footage, not code. I went through library and media archives for the media version, then matched each clip with a piece of home video that answers it, so the two layers speak to each other.</p>
+          </div>
+        </div>
+        <div class="media-two">
+          <figure style="--rw: 16; --rh: 9">
+            <img src="assets/img/slot10.png" width="1920" height="1080" alt="[What the media clip shows]" loading="lazy" />
+            <figcaption>A clip from the media version</figcaption>
+          </figure>
+          <figure style="--rw: 16; --rh: 9">
+            <img src="assets/img/slot11.jpg" width="1920" height="1080" alt="[What the home video shows]" loading="lazy" />
+            <figcaption>The home video it’s paired with</figcaption>
+          </figure>
+        </div>
+        <!-- SPOT 12: THE MEDIA GRID. All 23 stills in the order you took them: the media version first, then the home video.
+             Click any still to open it full screen. The pictures are in assets/img/media-grid (grid-01.jpg to grid-23.jpg).
+             The two text tiles mark where each layer starts. If a still belongs in the other group, move its <figure> line
+             to the other side of the "Close" tile, then change the two numbers of stills (12 and 11). -->
+        <figure class="media-grid">
+          <div class="mg">
+            <div class="mg-label"><p class="mg-k">Far</p><p class="mg-t">The media version</p><p class="mg-c">10 stills</p></div>
+            <figure><img src="assets/img/media-grid/grid-01.jpg" width="2000" height="844" alt="News footage: protest tents and flags on a lawn." loading="lazy" /><figcaption>The media version</figcaption></figure>
+            <figure><img src="assets/img/media-grid/grid-02.jpg" width="2000" height="1299" alt="Al Jazeera footage of a packed convention arena." loading="lazy" /><figcaption>The media version</figcaption></figure>
+            <figure><img src="assets/img/media-grid/grid-03.jpg" width="2000" height="1299" alt="Al Jazeera footage of a Center for Security Policy graphic: red hands over flames." loading="lazy" /><figcaption>The media version</figcaption></figure>
+            <figure><img src="assets/img/media-grid/grid-04.jpg" width="2000" height="1485" alt="An early sepia film still of a man in a white headdress." loading="lazy" /><figcaption>The media version</figcaption></figure>
+            <figure><img src="assets/img/media-grid/grid-05.jpg" width="2000" height="1131" alt="A film still: a bearded man in a tense close-up." loading="lazy" /><figcaption>The media version</figcaption></figure>
+            <figure><img src="assets/img/media-grid/grid-06.jpg" width="2000" height="1133" alt="A black-and-white film still: robed and veiled figures in a palace." loading="lazy" /><figcaption>The media version</figcaption></figure>
+            <figure><img src="assets/img/media-grid/grid-07.jpg" width="2000" height="1139" alt="A tabloid headline: “Muslims’ hospital bug snub”." loading="lazy" /><figcaption>The media version</figcaption></figure>
+            <figure><img src="assets/img/media-grid/grid-08.jpg" width="2000" height="1095" alt="A cleric at a microphone, subtitled: “Bring down your wrath upon the heads of the people of Denmark, oh Allah.”" loading="lazy" /><figcaption>The media version</figcaption></figure>
+            <figure><img src="assets/img/media-grid/grid-09.jpg" width="2000" height="907" alt="Tabloid front pages, including “Islam must change”." loading="lazy" /><figcaption>The media version</figcaption></figure>
+            <figure><img src="assets/img/media-grid/grid-10.jpg" width="2000" height="824" alt="A still from Jarhead 2: Field of Fire (2014): armed men in keffiyehs on a truck." loading="lazy" /><figcaption>The media version</figcaption></figure>
+            <div class="mg-label"><p class="mg-k">Close</p><p class="mg-t">The home video</p><p class="mg-c">13 stills</p></div>
+            <figure><img src="assets/img/media-grid/grid-11.jpg" width="2000" height="1123" alt="Women in hijab playing volleyball in a gym." loading="lazy" /><figcaption>The home video</figcaption></figure>
+            <figure><img src="assets/img/media-grid/grid-12.jpg" width="2000" height="1120" alt="Two women in hijab talking at a volleyball net." loading="lazy" /><figcaption>The home video</figcaption></figure>
+            <figure><img src="assets/img/media-grid/grid-13.jpg" width="2000" height="1079" alt="Dishes laid out on a dining table as the family gathers." loading="lazy" /><figcaption>The home video</figcaption></figure>
+            <figure><img src="assets/img/media-grid/grid-14.jpg" width="2000" height="1255" alt="A blurred, moving shot of a crowded room." loading="lazy" /><figcaption>The home video</figcaption></figure>
+            <figure><img src="assets/img/media-grid/grid-15.jpg" width="2000" height="1114" alt="Family on a living-room carpet, children playing." loading="lazy" /><figcaption>The home video</figcaption></figure>
+            <figure><img src="assets/img/media-grid/grid-16.jpg" width="2000" height="1115" alt="A young woman in blue, smiling in a hallway." loading="lazy" /><figcaption>The home video</figcaption></figure>
+            <figure><img src="assets/img/media-grid/grid-17.jpg" width="2000" height="1127" alt="Relatives serving themselves from a spread of dishes." loading="lazy" /><figcaption>The home video</figcaption></figure>
+            <figure><img src="assets/img/media-grid/grid-18.jpg" width="2000" height="1124" alt="Two people hugging." loading="lazy" /><figcaption>The home video</figcaption></figure>
+            <figure><img src="assets/img/media-grid/grid-19.jpg" width="2000" height="1092" alt="Children lounging on a sofa." loading="lazy" /><figcaption>The home video</figcaption></figure>
+            <figure><img src="assets/img/media-grid/grid-20.jpg" width="2000" height="1112" alt="A young woman smiling at the camera at a family gathering." loading="lazy" /><figcaption>The home video</figcaption></figure>
+            <figure><img src="assets/img/media-grid/grid-21.jpg" width="2000" height="1096" alt="Men in kurtas serving food at a table." loading="lazy" /><figcaption>The home video</figcaption></figure>
+            <figure><img src="assets/img/media-grid/grid-22.jpg" width="2000" height="1143" alt="A man and a woman in a garden courtyard." loading="lazy" /><figcaption>The home video</figcaption></figure>
+            <figure><img src="assets/img/media-grid/grid-23.jpg" width="2000" height="1115" alt="Relatives laughing and pointing in a living room." loading="lazy" /><figcaption>The home video</figcaption></figure>
+          </div>
+          <!-- DRAFT -->
+          <figcaption>The footage behind both layers</figcaption>
+        </figure>
+      </article>
+
+      <!-- PHASE 3: text only; the recording at the top shows the piece running. -->
+      <article class="phase" id="phase-3">
+        <div class="phase-head">
+          <h3><span class="n">03</span>Building for the Web</h3>
+          <div class="phase-text">
+            <!-- DRAFT -->
+            <p>The piece runs in the browser. It uses the webcam and MediaPipe’s face landmark model to read the size of the viewer’s face in the frame, which tells it how close they are.</p>
+            <p>That distance drives a WebGL shader that blends the two videos. As you come closer, the media footage blurs, loses its color and fades into the home video.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- ============================================================
+           PHASE 4: EXPERIMENTING WITH TRANSITIONS. SPOT 16 to SPOT 20: the five transitions you tried.
+           They sit in a 3 x 2 grid with a text tile in the first box, so all five are the same size.
+           To put a video in, replace its <div class="slot"> line with:
+           <video data-pp src="assets/video/web/NAME.mp4" width="1920" height="1080" muted loop playsinline controls preload="metadata" aria-label="[What the clip shows]"></video>
+           data-pp gives it the play/pause cursor: it plays by itself while it's on screen, and a click pauses it.
+           ============================================================ -->
+      <article class="phase" id="phase-4">
+        <div class="phase-head">
+          <h3><span class="n">04</span>Experimenting with Transitions</h3>
+          <div class="phase-text">
+            <!-- DRAFT -->
+            <p>I tried five ways of moving between the two layers before settling on the final blend, where the media footage blurs and loses its color as the home video comes through.</p>
+          </div>
+        </div>
+        <div class="tx">
+          <figure style="--rw: 1280; --rh: 726">
+            <video data-pp src="assets/video/web/overlay1.mp4" width="1280" height="726" muted loop playsinline controls preload="metadata" aria-label="Transition test: overlay, first version. The media footage and the home video layered over each other."></video>
+            <figcaption>01: Overlay 1</figcaption>
+          </figure>
+          <figure style="--rw: 1280; --rh: 726">
+            <video data-pp src="assets/video/web/overlay2.mp4" width="1280" height="726" muted loop playsinline controls preload="metadata" aria-label="Transition test: overlay, second version."></video>
+            <figcaption>02: Overlay 2</figcaption>
+          </figure>
+          <figure style="--rw: 1280; --rh: 726">
+            <video data-pp src="assets/video/web/defocus.mp4" width="1280" height="726" muted loop playsinline controls preload="metadata" aria-label="Transition test: defocus. The footage blurs in and out of focus."></video>
+            <figcaption>03: Defocus</figcaption>
+          </figure>
+          <figure style="--rw: 1280; --rh: 726">
+            <video data-pp src="assets/video/web/flash.mp4" width="1280" height="726" muted loop playsinline controls preload="metadata" aria-label="Transition test: flash."></video>
+            <figcaption>04: Flash</figcaption>
+          </figure>
+          <figure style="--rw: 1280; --rh: 726">
+            <video data-pp src="assets/video/web/glitch.mp4" width="1280" height="726" muted loop playsinline controls preload="metadata" aria-label="Transition test: glitch. The image breaks up into blocks of colour."></video>
+            <figcaption>05: Glitch</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <!-- ============================================================
+           PHASE 5: TESTING THE FIRST VERSION, after the transition experiments. A few lines, then SPOT 14 and SPOT 15: two videos side by side.
+           To put a video in, replace its <div class="slot"> line with:
+           <video data-pp src="assets/video/web/NAME.mp4" width="1920" height="1080" muted loop playsinline controls preload="metadata" aria-label="[What the clip shows]"></video>
+           data-pp gives it the play/pause cursor: it plays by itself while it's on screen, and a click pauses it.
+           ============================================================ -->
+      <article class="phase" id="phase-5">
+        <div class="phase-head">
+          <h3><span class="n">05</span>Testing the First Version</h3>
+          <div class="phase-text">
+            <!-- DRAFT: fill in the [brackets] with what really happened, then rewrite it in your own words. -->
+            <p>I tested the first version and watched how people moved in front of the screen. Most of the feedback was about the interface and how the piece explained itself.</p>
+            <p>Some testers read the red dot, and the way it moved, as a slider they were meant to control. Others were confused by the “media” and “pmedia” titles. Those were the categories I used while sorting the footage, and I thought showing them would help people understand what they were seeing, but they made it more confusing. I removed them and gave a short explanation at the start instead. A few testers also found seeing themselves on screen distracting.</p>
+          </div>
+        </div>
+        <div class="media-two">
+          <figure style="--rw: 1280; --rh: 678">
+            <video data-pp src="assets/video/web/usertesting1.mp4" width="1280" height="678" muted loop playsinline controls preload="metadata" aria-label="User testing, first recording: the piece responding to a tester, with the webcam view in the corner."></video>
+            <!-- Add who is testing, or what to watch for, after "User testing 1" if you like. -->
+            <figcaption>User testing 1</figcaption>
+          </figure>
+          <figure style="--rw: 1280; --rh: 678">
+            <video data-pp src="assets/video/web/usertesting2.mp4" width="1280" height="678" muted loop playsinline controls preload="metadata" aria-label="User testing, second recording: the piece responding to a tester, with the webcam view in the corner."></video>
+            <!-- Add who is testing, or what to watch for, after "User testing 2" if you like. -->
+            <figcaption>User testing 2</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <!-- ============================================================
+           PHASE 6: THE FINAL PIECE. What changed after testing and why, the refined interface,
+           then SPOT 21 and SPOT 22 side by side: the final piece and the camera input.
+           To put a recording in, replace its <div class="slot"> line with, for example:
+           <video src="assets/video/final.mp4" width="1920" height="1080" controls playsinline preload="metadata" aria-label="[What the recording shows]"></video>
+           For a silent clip that loops by itself, add data-loop muted loop to the tag.
+           ============================================================ -->
+      <article class="phase" id="phase-6">
+        <div class="phase-head">
+          <h3><span class="n">06</span>The Final Piece</h3>
+          <div class="phase-text">
+            <p>After testing, I replaced the red dot with a face tracker that turns green when you’re far and white when you’re close, swapped the labels for an opening text and an About panel, and showed the camera as icons instead of a live view.</p>
+            <p><a class="doc-link" href="https://alinahd.github.io/Prototype1/facevalue.html" target="_blank" rel="noopener">Try the live piece</a></p>
+          </div>
+        </div>
+        <div class="ui-set">
+          <figure class="ui-panels">
+            <img src="assets/img/ui-panels.png" width="1546" height="1066" alt="The Face Value interface: the opening text, the bibliography, the face icons and the About panel." loading="lazy" />
+            <figcaption>The opening text, the About panel, the sources and the camera icons</figcaption>
+          </figure>
+          <div class="ui-side">
+            <figure>
+              <img src="assets/img/ui-face-tracker.png" width="1800" height="1064" alt="The face tracker as a mesh of dots: green when the viewer is far, white when they are close." loading="lazy" />
+              <figcaption>The face tracker: green when you’re far, white when you’re close</figcaption>
+            </figure>
+            <figure class="ui-btn">
+              <img src="assets/img/ui-start-button.png" width="536" height="212" alt="The Click to Begin button in green, set in Public Sans." loading="lazy" />
+              <figcaption>The start button, set in Public Sans</figcaption>
+            </figure>
+          </div>
+        </div>
+        <!-- SPOT 21 (wide, 16:9) and SPOT 22 (the camera input, a smaller 3:4 portrait), side by side, lined up along the bottom.
+             If your camera recording is a different shape, change --rw and --rh on its figure to match. -->
+        <div class="final-recs">
+          <figure class="rec-main" style="--rw: 16; --rh: 9">
+            <div class="slot">Spot 21 · Final piece recording</div>
+            <figcaption>The final piece</figcaption>
+          </figure>
+          <figure class="rec-cam" style="--rw: 3; --rh: 4">
+            <div class="slot">Spot 22 · Camera input</div>
+            <figcaption>Camera input</figcaption>
+          </figure>
+        </div>
+      </article>
+
+    </div>
+
+    <!-- ============================================================
+         PART 4: REFLECTION
+         ============================================================ -->
+    <header class="page-pad part part-split" id="reflection">
+      <div class="part-title">
+        <p class="part-n">Reflection</p>
+        <h2>Off the screen and into a room.</h2>
+      </div>
+      <div class="part-text">
+        <!-- DRAFT: the whole reflection. Rewrite it in your own words before applying. -->
+        <p>Making Face Value showed me that the interaction has to carry the argument. Asking someone to walk closer turns “getting past the first version” into something they do with their body, not just something they read.</p>
+        <p>It also tested my own research. If positive representation is not the same as complex representation, the home footage could not be a highlight reel; it had to stay ordinary. Next, I want to take Face Value off the screen and into a room, where walking toward the work becomes part of the piece.</p>
+      </div>
+    </header>
+
+  </main>
+
+  <script src="face-value.js"></script>
+  <script>
+    /* Your name goes back to the home page at the spot you left it.
+       If you came from the home page, it steps back in history (the browser keeps your place);
+       otherwise it opens the home page and it scrolls to where you last were. */
+    (function () {
+      var a = document.querySelector('.header-section .brand a, .brand-solo');
+      if (!a) return;
+      a.addEventListener('click', function (e) {
+        try {
+          var ref = new URL(document.referrer);
+          var home = new URL(a.href, location.href);
+          var norm = function (p) { return p.replace(/index\.html$/, ''); };
+          if (ref.origin === location.origin && norm(ref.pathname) === norm(home.pathname) && history.length > 1) {
+            e.preventDefault();
+            history.back();
+          }
+        } catch (err) {}
+      });
+    })();
+  </script>
+  <script src="../site/back-to-top.js"></script>
+</body>
+</html>
